@@ -1,0 +1,25 @@
+{
+  "name": "GlucoTrack Pro 控糖管家",
+  "short_name": "控糖管家",
+  "description": "離線可安裝的控糖紀錄、碳水計算機與胰島素劑量估算 App",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f766e'/%3E%3Ccircle cx='96' cy='96' r='54' fill='%23ffffff' fill-opacity='0.16'/%3E%3Cpath d='M96 44c24 32 40 53 40 74a40 40 0 0 1-80 0c0-21 16-42 40-74z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%230f766e'/%3E%3Cpath d='M256 112c64 86 108 142 108 198a108 108 0 0 1-216 0c0-56 44-112 108-198z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
