@@ -222,7 +222,7 @@
       <div class="card">
         <div class="card-head">
           <strong>🏃 運動</strong>
-          <span class="badge" id="exSummaryBadge">消耗 0kcal</span>
+          <span class="badge" id="exSummaryBadge">- 0kcal</span>
         </div>
         <div class="grid">
           <div><label>⏰ 時間</label><input type="time" id="eTime" value="17:00" /></div>
@@ -692,12 +692,10 @@
         const bmr = calcBmrFrom(cfg), tdeeLive = calcTdeeFrom(cfg), bmi = calcBmiFrom(cfg), isf = 1800 / getTdd();
         const exTot = getDayExerciseTotals(draftDay);
         document.getElementById('computedIsfView').value = `${isf.toFixed(1)} (TDD ${getTdd()}u)`;
-        document.getElementById('computedBmiView').value = `${bmi.toFixed(1)}`;
         document.getElementById('exSummaryBadge').textContent = `消耗 ${exTot.kcal.toFixed(0)}kcal`;
         document.getElementById('bmrVal').textContent = `${bmr.toFixed(0)} kcal`;
         document.getElementById('tdeeVal').textContent = `${tdeeLive.toFixed(0)} kcal`;
         document.getElementById('bmiVal').textContent = `${bmi.toFixed(1)}`;
-        document.getElementById('isfVal').textContent = `${isf.toFixed(1)} mg/dL/u`;
       }
 
       function mealCardHtml(key, icon, label) {
@@ -722,7 +720,7 @@
         }).join('');
 
         return `<div class="card">
-          <div class="card-head"><strong>${icon} ${label}</strong><span class="badge">${sum.kcal.toFixed(0)} kcal</span></div>
+          <div class="card-head"><strong>${icon} ${label}</strong><span class="badge">+ ${sum.kcal.toFixed(0)} kcal</span></div>
           <div class="meal-top-row">
             <div><label>⏰ 時間</label><input type="time" value="${m.time}" data-m-time="${key}" /></div>
             <div><label>🩸 血糖</label><input type="number" value="${m.bg}" data-m-bg="${key}" /></div>
