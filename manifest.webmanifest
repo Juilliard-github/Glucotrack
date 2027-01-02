@@ -1,22 +1,22 @@
 {
-  "name": "GlucoTrack Pro 控糖管家",
-  "short_name": "控糖管家",
-  "description": "離線可安裝的控糖紀錄、碳水計算機與胰島素劑量估算 App",
+  "name": "GlycoMetric 糖動矩陣",
+  "short_name": "糖動矩陣",
+  "description": "科學風離線控糖終端：即時食材矩陣、ICR/ISF 劑量推算、波動座標圖與時間軸報表",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f766e",
+  "background_color": "#070d16",
+  "theme_color": "#0ea5e9",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f766e'/%3E%3Ccircle cx='96' cy='96' r='54' fill='%23ffffff' fill-opacity='0.16'/%3E%3Cpath d='M96 44c24 32 40 53 40 74a40 40 0 0 1-80 0c0-21 16-42 40-74z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23070d16'/%3E%3Cpolygon points='96,24 158,60 158,132 96,168 34,132 34,60' fill='none' stroke='%2338bdf8' stroke-width='8'/%3E%3Cpolyline points='54,112 80,112 96,74 114,132 134,96 150,96' fill='none' stroke='%232dd4bf' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%230f766e'/%3E%3Cpath d='M256 112c64 86 108 142 108 198a108 108 0 0 1-216 0c0-56 44-112 108-198z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%23070d16'/%3E%3Cpolygon points='256,64 422,160 422,352 256,448 90,352 90,160' fill='none' stroke='%2338bdf8' stroke-width='20'/%3E%3Cpolyline points='144,298 214,298 256,198 304,352 356,256 398,256' fill='none' stroke='%232dd4bf' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
