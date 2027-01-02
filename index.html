@@ -41,6 +41,7 @@
     .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .brand-title { font-weight: 800; font-size: 15px; color: var(--ink); white-space: nowrap; }
     .brand-sub { font-size: 10px; color: var(--primary); font-weight: 600; white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .wrap { max-width: 1020px; margin: 0 auto; padding: 8px; }
     .nav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
     .nav button {
@@ -64,6 +65,11 @@
       border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; white-space: nowrap;
     }
     .grid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
+    .meal-top-row {
+      display: grid; gap: 6px;
+      grid-template-columns: minmax(92px, 1.1fr) minmax(72px, 0.9fr) minmax(76px, 0.95fr) auto;
+      align-items: end;
+    }
     label { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
     input, select {
       width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line);
@@ -94,12 +100,24 @@
       background: var(--primary-soft); color: var(--primary); font-weight: 800;
       border-top: 2px solid #5eead4; border-bottom: 2px solid #5eead4;
     }
-    .bolus-row { display: flex; gap: 6px; align-items: flex-end; flex-wrap: wrap; }
-    .bolus-hint { font-size: 11px; color: var(--primary); padding-bottom: 6px; font-weight: 700; white-space: nowrap; }
+    .bolus-hint {
+      font-size: 11px; color: var(--primary); padding: 7px 6px; font-weight: 700;
+      white-space: nowrap; background: var(--primary-soft); border: 1px solid #99f6e4; border-radius: 8px;
+    }
     .photo-thumb { max-height: 110px; border-radius: 8px; margin-top: 6px; display: none; border: 1px solid var(--line); }
     .inc-card { border: 1px solid var(--line); border-radius: 9px; padding: 8px; margin-top: 6px; background: #f8fafc; }
     .inc-grid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); align-items: end; }
     .hidden { display: none !important; }
+
+    .export-toolbar {
+      display: grid; gap: 6px;
+      grid-template-columns: minmax(140px, 1fr) auto auto auto;
+      align-items: end;
+    }
+    .custom-range-grid {
+      display: grid; gap: 6px; grid-template-columns: repeat(2, minmax(130px, 1fr));
+      margin-top: 8px;
+    }
 
     .tir-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .tir-chip { padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; border: 1px solid var(--line); }
@@ -150,6 +168,11 @@
       white-space: nowrap;
     }
     .toast.show { opacity: 1; }
+    @media (max-width: 640px) {
+      .meal-top-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .export-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .export-toolbar > :first-child { grid-column: 1 / -1; }
+    }
     @media print {
       header, .nav, .no-print { display: none !important; }
       body { background: #fff; padding-bottom: 0; }
@@ -170,7 +193,10 @@
         <div class="brand-sub" id="saveState">本機儲存就緒</div>
       </div>
     </div>
-    <button type="button" class="btn primary sm" id="saveDayBtn">💾 儲存</button>
+    <div class="header-actions">
+      <button type="button" class="btn sm" id="topSettingsBtn" data-tab-jump="settings">⚙️ 設定</button>
+      <button type="button" class="btn primary sm" id="saveDayBtn">💾 儲存</button>
+    </div>
   </header>
 
   <div class="wrap">
@@ -179,7 +205,6 @@
       <button type="button" data-tab="foods">🥗 食材表</button>
       <button type="button" data-tab="exdb">🏃 運動 MET</button>
       <button type="button" data-tab="export">📈 圖表</button>
-      <button type="button" data-tab="settings">⚙️ 設定</button>
     </nav>
 
     <!-- 控糖矩陣 -->
@@ -188,7 +213,7 @@
         <div class="grid">
           <div><label>📅 日期</label><input type="date" id="logDate" /></div>
           <div><label>⚡ ISF (1800/TDD)</label><input type="text" id="computedIsfView" readonly /></div>
-          <div><label>🔥 TDEE</label><input type="text" id="computedTdeeView" readonly /></div>
+          <div><label>🔥 當日 TDEE</label><input type="text" id="computedTdeeView" readonly /></div>
         </div>
       </div>
 
@@ -198,7 +223,7 @@
       <div class="card">
         <div class="card-head">
           <strong>🏃 運動</strong>
-          <span class="badge" id="exSummaryBadge">0 min · 0 kcal</span>
+          <span class="badge" id="exSummaryBadge">消耗 0kcal</span>
         </div>
         <div class="grid">
           <div><label>⏰ 時間</label><input type="time" id="eTime" value="17:00" /></div>
@@ -295,7 +320,7 @@
     <!-- 圖表 -->
     <section id="tab-export" class="hidden">
       <div class="card no-print">
-        <div class="grid">
+        <div class="export-toolbar">
           <div>
             <label>📆 日期區間</label>
             <select id="exportRange">
@@ -307,15 +332,18 @@
               <option value="14">14 日</option>
               <option value="30">30 日</option>
               <option value="90">90 日</option>
+              <option value="custom">自訂</option>
             </select>
           </div>
-          <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;">
-            <button type="button" class="btn primary" id="exportCsvBtn">📄 匯出 CSV</button>
-            <button type="button" class="btn" id="printReportBtn">🖨️ 匯出 PDF</button>
-            <label class="btn" style="margin:0;cursor:pointer;">
-              📥 匯入 CSV<input type="file" id="importCsvInput" accept=".csv,text/csv" style="display:none;" />
-            </label>
-          </div>
+          <button type="button" class="btn primary" id="exportCsvBtn">📄 匯出 CSV</button>
+          <button type="button" class="btn" id="printReportBtn">🖨️ 匯出 PDF</button>
+          <label class="btn" style="margin:0;cursor:pointer;">
+            📥 匯入 CSV<input type="file" id="importCsvInput" accept=".csv,text/csv" style="display:none;" />
+          </label>
+        </div>
+        <div class="custom-range-grid hidden" id="customRangeBox">
+          <div><label>起始日期</label><input type="date" id="customStartDate" /></div>
+          <div><label>結束日期</label><input type="date" id="customEndDate" /></div>
         </div>
         <div class="badge" id="exportRangeLabel" style="margin-top:8px;display:inline-block;"></div>
         <div class="import-msg" id="importMsg"></div>
@@ -341,9 +369,9 @@
       <div class="card">
         <div class="card-head"><strong>🧮 身體數據與 BMR / TDEE</strong></div>
         <div class="grid">
-          <div><label>⚖️ 體重 (kg)</label><input type="number" id="cfgWeight" step="0.1" value="43.0" /></div>
-          <div><label>🎂 年齡</label><input type="number" id="cfgAge" step="0.5" value="17.5" /></div>
-          <div><label>📏 身高 (cm)</label><input type="number" id="cfgHeight" step="0.5" value="150" /></div>
+          <div><label>⚖️ 體重 (kg)</label><input type="number" id="cfgWeight" step="0.1" value="60.0" /></div>
+          <div><label>🎂 年齡</label><input type="number" id="cfgAge" step="0.5" value="30" /></div>
+          <div><label>📏 身高 (cm)</label><input type="number" id="cfgHeight" step="0.5" value="180" /></div>
           <div>
             <label>🧬 性別</label>
             <select id="cfgSex">
@@ -397,11 +425,11 @@
 
   <script>
     (function () {
-      const DB_KEY = 'gm_foods_v8';
-      const EXDB_KEY = 'gm_exdb_v8';
-      const TEMPLATES_KEY = 'gm_templates_v8';
-      const DAYS_KEY = 'gm_days_v8';
-      const CFG_KEY = 'gm_cfg_v8';
+      const DB_KEY = 'gm_foods_v9';
+      const EXDB_KEY = 'gm_exdb_v9';
+      const TEMPLATES_KEY = 'gm_templates_v9';
+      const DAYS_KEY = 'gm_days_v9';
+      const CFG_KEY = 'gm_cfg_v9';
 
       const EXCEL_FOODS = {
         '雞蛋': { cat: '蛋豆魚肉', defaultG: 110, carb: 1.5, fiber: 0, prot: 12.5, fat: 8.6, kcal: 133.4 },
@@ -505,7 +533,7 @@
       let mealTemplates = safeParse(TEMPLATES_KEY, DEFAULT_TEMPLATES);
       let daysStore = safeParse(DAYS_KEY, {});
       let cfg = Object.assign({
-        weight: 43.0, age: 17.5, height: 150, sex: 'female', act: 1.55,
+        weight: 60.0, age: 30, height: 180, sex: 'female', act: 1.55,
         target: 110, round: 'int',
         ciWdB: 7.4, ciWdL: 7.1, ciWdD: 7.6,
         ciHdB: 8.0, ciHdL: 8.0, ciHdD: 8.5
@@ -522,11 +550,20 @@
         const wd = new Date(d + 'T00:00:00').getDay();
         return wd === 0 || wd === 6;
       }
+      function calcBmrFrom(c) {
+        const w = Number(c.weight) || 60, h = Number(c.height) || 180, a = Number(c.age) || 30;
+        const base = 10 * w + 6.25 * h - 5 * a;
+        return c.sex === 'male' ? base + 5 : base - 161;
+      }
+      function calcTdeeFrom(c) {
+        return calcBmrFrom(c) * (Number(c.act) || 1.55);
+      }
       function makeFreshDay(dateStr) {
         const wd = new Date(dateStr + 'T00:00:00').getDay();
         const tpl = isHolidayDate(dateStr) ? 'holiday' : 'weekday';
         return {
           date: dateStr,
+          tdeeSnapshot: Number(calcTdeeFrom(cfg).toFixed(1)),
           meals: {
             breakfast: { time: '07:20', bg: '', ins: 12, rows: clone(mealTemplates.breakfast?.[tpl] || DEFAULT_TEMPLATES.breakfast[tpl]) },
             lunch: { time: '12:10', bg: '', ins: 9, rows: clone(mealTemplates.lunch?.[tpl] || DEFAULT_TEMPLATES.lunch[tpl]) },
@@ -543,6 +580,9 @@
       function normalizeDay(raw, dateStr) {
         const base = makeFreshDay(dateStr);
         if (!raw || typeof raw !== 'object') return base;
+        base.tdeeSnapshot = typeof raw.tdeeSnapshot === 'number' && raw.tdeeSnapshot > 0
+          ? raw.tdeeSnapshot
+          : Number(calcTdeeFrom(cfg).toFixed(1));
         ['breakfast', 'lunch', 'dinner'].forEach((k) => {
           const m = raw.meals?.[k];
           if (m) {
@@ -578,12 +618,6 @@
         clearTimeout(showToast._tm);
         showToast._tm = setTimeout(() => t.classList.remove('show'), 1800);
       }
-      function calcBmr() {
-        const w = Number(cfg.weight) || 43, h = Number(cfg.height) || 150, a = Number(cfg.age) || 17.5;
-        const base = 10 * w + 6.25 * h - 5 * a;
-        return cfg.sex === 'male' ? base + 5 : base - 161;
-      }
-      function getTdee() { return calcBmr() * (Number(cfg.act) || 1.55); }
       function getTdd() {
         return Math.max(1, (Number(draftDay.meals.breakfast.ins) || 0) + (Number(draftDay.meals.lunch.ins) || 0) + (Number(draftDay.meals.dinner.ins) || 0) + (Number(draftDay.bed.ins) || 0));
       }
@@ -596,7 +630,7 @@
       }
       function calcExRowKcal(r) {
         if (!r.enabled) return 0;
-        return (Number(r.met) || 0) * (Number(cfg.weight) || 43) * ((Number(r.min) || 0) / 60);
+        return (Number(r.met) || 0) * (Number(cfg.weight) || 60) * ((Number(r.min) || 0) / 60);
       }
       function getDayExerciseTotals(day) {
         let min = 0, kcal = 0;
@@ -617,6 +651,9 @@
         draftDay.bed.time = document.getElementById('bedTime').value;
         draftDay.bed.bg = document.getElementById('bedBg').value;
         draftDay.bed.ins = Number(document.getElementById('bedIns').value) || 0;
+        if (typeof draftDay.tdeeSnapshot !== 'number' || !draftDay.tdeeSnapshot) {
+          draftDay.tdeeSnapshot = Number(calcTdeeFrom(cfg).toFixed(1));
+        }
 
         daysStore[activeDate] = clone(draftDay);
         try {
@@ -630,13 +667,14 @@
         if (showMsg) showToast('更新成功');
       }
       function updateMetrics() {
-        const bmr = calcBmr(), tdee = getTdee(), isf = 1800 / getTdd();
+        const bmr = calcBmrFrom(cfg), tdeeCfg = calcTdeeFrom(cfg), isf = 1800 / getTdd();
+        const dayTdee = draftDay?.tdeeSnapshot || tdeeCfg;
         const exTot = getDayExerciseTotals(draftDay);
         document.getElementById('computedIsfView').value = `${isf.toFixed(1)} (TDD ${getTdd()}u)`;
-        document.getElementById('computedTdeeView').value = `${tdee.toFixed(0)} kcal`;
-        document.getElementById('exSummaryBadge').textContent = `${exTot.min.toFixed(0)}分 · ${exTot.kcal.toFixed(0)}kcal`;
+        document.getElementById('computedTdeeView').value = `${Number(dayTdee).toFixed(0)} kcal`;
+        document.getElementById('exSummaryBadge').textContent = `消耗 ${exTot.kcal.toFixed(0)}kcal`;
         document.getElementById('bmrVal').textContent = `${bmr.toFixed(0)} kcal`;
-        document.getElementById('tdeeVal').textContent = `${tdee.toFixed(0)} kcal`;
+        document.getElementById('tdeeVal').textContent = `${tdeeCfg.toFixed(0)} kcal`;
         document.getElementById('isfVal').textContent = `${isf.toFixed(1)} mg/dL/u`;
       }
 
@@ -663,13 +701,11 @@
 
         return `<div class="card">
           <div class="card-head"><strong>${icon} ${label}</strong><span class="badge">${sum.kcal.toFixed(0)} kcal</span></div>
-          <div class="grid">
+          <div class="meal-top-row">
             <div><label>⏰ 時間</label><input type="time" value="${m.time}" data-m-time="${key}" /></div>
             <div><label>🩸 血糖</label><input type="number" value="${m.bg}" data-m-bg="${key}" /></div>
-            <div class="bolus-row">
-              <div style="flex:1"><label>💉 速效(u)</label><input type="number" step="0.5" value="${m.ins}" data-m-ins="${key}" /></div>
-              <div class="bolus-hint">建議 ${suggested}u</div>
-            </div>
+            <div><label>💉 速效(u)</label><input type="number" step="0.5" value="${m.ins}" data-m-ins="${key}" /></div>
+            <div class="bolus-hint">建議 ${suggested}u</div>
           </div>
           <div style="margin-top:6px;">
             <label>🖼️ 照片（每次重新上傳）</label>
@@ -798,7 +834,7 @@
           }
         });
         const exKcal = getDayExerciseTotals(day).kcal;
-        const tdee = getTdee();
+        const tdee = typeof day.tdeeSnapshot === 'number' && day.tdeeSnapshot > 0 ? day.tdeeSnapshot : calcTdeeFrom(cfg);
         const netDelta = intakeKcal - exKcal - tdee;
         const sumMacro = carb * 4 + prot * 4 + fat * 9 || 1;
         return {
@@ -809,10 +845,17 @@
         };
       }
 
-      function getRangeDates(days) {
+      function getRangeDates(rangeVal) {
+        if (rangeVal === 'custom') {
+          let start = document.getElementById('customStartDate').value || activeDate;
+          let end = document.getElementById('customEndDate').value || activeDate;
+          if (start > end) { const tmp = start; start = end; end = tmp; }
+          return { start, end, days: Math.max(1, Math.round((new Date(end + 'T00:00:00') - new Date(start + 'T00:00:00')) / 86400000) + 1) };
+        }
+        const days = Number(rangeVal) || 7;
         const end = activeDate;
         const start = new Date(new Date(end + 'T00:00:00').getTime() - (days - 1) * 86400000).toISOString().slice(0, 10);
-        return { start, end };
+        return { start, end, days };
       }
 
       function bgBadgeHtml(bg) {
@@ -824,8 +867,14 @@
       }
 
       function renderReport() {
-        const days = Number(document.getElementById('exportRange').value) || 7;
-        const { start, end } = getRangeDates(days);
+        const rangeVal = document.getElementById('exportRange').value;
+        const isCustom = rangeVal === 'custom';
+        document.getElementById('customRangeBox').classList.toggle('hidden', !isCustom);
+        if (isCustom) {
+          if (!document.getElementById('customStartDate').value) document.getElementById('customStartDate').value = activeDate;
+          if (!document.getElementById('customEndDate').value) document.getElementById('customEndDate').value = activeDate;
+        }
+        const { start, end, days } = getRangeDates(rangeVal);
         document.getElementById('exportRangeLabel').textContent = `區間：${start} ~ ${end}（${days}日）`;
 
         const list = Object.values(daysStore)
@@ -973,11 +1022,11 @@
         }).join('');
       }
 
-      function formatDownloadStamp(rangeStr) {
+      function formatDownloadStamp(rangeVal) {
         const now = new Date();
         const pad = (n) => String(n).padStart(2, '0');
         const ts = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
-        const { start, end } = getRangeDates(Number(rangeStr) || 7);
+        const { start, end } = getRangeDates(rangeVal);
         return `${ts}(${start}_${end})`;
       }
 
@@ -1010,14 +1059,9 @@
         renderMeals(); renderExerciseRows(); renderIncidents(); updateMetrics();
       }
 
-      // 導覽切換（使用 closest 確保點到任何子元素都有效）
-      document.getElementById('mainNav').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-tab]');
-        if (!btn) return;
+      function activateTab(tab) {
         flushSave(false);
-        document.querySelectorAll('#mainNav button').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const tab = btn.dataset.tab;
+        document.querySelectorAll('#mainNav button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
         ['log', 'foods', 'exdb', 'export', 'settings'].forEach((id) => {
           document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
         });
@@ -1025,11 +1069,19 @@
         if (tab === 'exdb') renderExDb();
         if (tab === 'export') renderReport();
         if (tab === 'settings') updateMetrics();
+      }
+
+      document.getElementById('mainNav').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-tab]');
+        if (!btn) return;
+        activateTab(btn.dataset.tab);
       });
+      document.getElementById('topSettingsBtn').addEventListener('click', () => activateTab('settings'));
 
       document.addEventListener('change', (e) => {
         const t = e.target;
         if (t.id === 'logDate') { flushSave(false); switchToDate(t.value); return; }
+        if (t.id === 'customStartDate' || t.id === 'customEndDate') { renderReport(); return; }
         if (t.id === 'importCsvInput') {
           const file = t.files?.[0];
           if (!file) return;
@@ -1233,9 +1285,9 @@
           flushSave(true); renderExDb(); renderExerciseRows();
         } else if (t.id === 'saveSettingsBtn') {
           cfg = {
-            weight: Number(document.getElementById('cfgWeight').value) || 43.0,
-            age: Number(document.getElementById('cfgAge').value) || 17.5,
-            height: Number(document.getElementById('cfgHeight').value) || 150,
+            weight: Number(document.getElementById('cfgWeight').value) || 60.0,
+            age: Number(document.getElementById('cfgAge').value) || 30,
+            height: Number(document.getElementById('cfgHeight').value) || 180,
             sex: document.getElementById('cfgSex').value,
             act: Number(document.getElementById('cfgAct').value) || 1.55,
             target: Number(document.getElementById('cfgTarget').value) || 110,
@@ -1247,11 +1299,13 @@
             ciHdL: Number(document.getElementById('ciHdL').value) || 8.0,
             ciHdD: Number(document.getElementById('ciHdD').value) || 8.5
           };
+          // 只更新「當日」的 tdeeSnapshot，先前已儲存日期維持原本的 tdeeSnapshot
+          draftDay.tdeeSnapshot = Number(calcTdeeFrom(cfg).toFixed(1));
           flushSave(true); renderExerciseRows(); renderMeals();
         } else if (t.id === 'exportCsvBtn') {
           flushSave(false);
-          const days = Number(document.getElementById('exportRange').value) || 7;
-          const { start, end } = getRangeDates(days);
+          const rangeVal = document.getElementById('exportRange').value;
+          const { start, end } = getRangeDates(rangeVal);
           const list = Object.values(daysStore).filter((d) => d.date >= start && d.date <= end).sort((a, b) => a.date.localeCompare(b.date));
           const lines = ['\uFEFFdate,time,type,bg,ins,kcal,detail'];
           list.forEach((d) => {
@@ -1269,7 +1323,7 @@
           const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = `${formatDownloadStamp(days)}.csv`;
+          a.download = `${formatDownloadStamp(rangeVal)}.csv`;
           a.click();
           showToast('CSV 匯出完成');
         } else if (t.id === 'printReportBtn') {
@@ -1300,6 +1354,8 @@
       document.getElementById('ciHdB').value = cfg.ciHdB;
       document.getElementById('ciHdL').value = cfg.ciHdL;
       document.getElementById('ciHdD').value = cfg.ciHdD;
+      document.getElementById('customStartDate').value = activeDate;
+      document.getElementById('customEndDate').value = activeDate;
 
       switchToDate(activeDate);
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
