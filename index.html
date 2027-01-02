@@ -17,6 +17,8 @@
       --primary-soft: #f0fdfa;
       --danger: #b91c1c;
       --danger-soft: #fef2f2;
+      --low-bg: #fee2e2;
+      --high-bg: #ffedd5;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,94 +26,141 @@
       font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 84px;
+      padding-bottom: 76px;
+      word-break: keep-all;
+      font-size: 13px;
     }
     header {
       position: sticky; top: 0; z-index: 30;
       background: #ffffff;
       border-bottom: 1px solid var(--line);
-      padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-title { font-weight: 800; font-size: 16px; color: var(--ink); }
-    .brand-sub { font-size: 11px; color: var(--primary); font-weight: 600; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 12px; }
-    .nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-title { font-weight: 800; font-size: 15px; color: var(--ink); white-space: nowrap; }
+    .brand-sub { font-size: 10px; color: var(--primary); font-weight: 600; white-space: nowrap; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 8px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
     .nav button {
+      flex: 1 1 auto; min-width: 64px;
       background: #ffffff; color: var(--muted); border: 1px solid var(--line);
-      border-radius: 10px; padding: 10px 4px; font-weight: 700; font-size: 13px; cursor: pointer;
+      border-radius: 9px; padding: 8px 6px; font-weight: 700; font-size: 12px;
+      cursor: pointer; white-space: nowrap; touch-action: manipulation;
     }
     .nav button.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-      padding: 14px; margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px; margin-bottom: 10px;
     }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .badge { background: var(--primary-soft); border: 1px solid #99f6e4; color: var(--primary); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
-    .grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
-    label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .card-head strong { font-size: 14px; }
+    .badge {
+      background: var(--primary-soft); border: 1px solid #99f6e4; color: var(--primary);
+      border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .grid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
+    label { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
     input, select {
-      width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line);
-      background: #ffffff; color: var(--ink); font-size: 14px;
+      width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line);
+      background: #ffffff; color: var(--ink); font-size: 13px; min-width: 0;
     }
     .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       border: 1px solid var(--line); background: #ffffff; color: var(--ink);
-      border-radius: 9px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+      border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; touch-action: manipulation;
     }
     .btn.primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .btn.danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
-    .btn.sm { padding: 5px 8px; font-size: 12px; }
-    .tbl-wrap { overflow-x: auto; margin-top: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
-    th, td { border-bottom: 1px solid #e2e8f0; padding: 6px; text-align: left; vertical-align: middle; }
-    .row-off td:not(:first-child) { opacity: 0.45; text-decoration: line-through; }
-    .eye-btn { background: #ffffff; border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px; cursor: pointer; font-size: 13px; }
-    .total-strip {
-      display: grid; grid-template-columns: 74px 1fr 78px 66px 66px 66px 66px 76px 46px;
-      gap: 6px; align-items: center; padding: 8px 6px; margin-top: 6px;
-      background: var(--primary-soft); border: 1px solid #99f6e4; border-radius: 9px;
-      font-size: 12px; font-weight: 700; color: var(--primary);
+    .btn.sm { padding: 4px 7px; font-size: 11px; }
+    .tbl-wrap { overflow-x: auto; margin-top: 6px; -webkit-overflow-scrolling: touch; }
+    table.meal-tbl {
+      width: 100%; border-collapse: collapse; font-size: 12px;
+      table-layout: fixed; min-width: 640px;
     }
-    .bolus-row { display: flex; gap: 8px; align-items: flex-end; }
-    .bolus-hint { font-size: 12px; color: var(--primary); white-space: nowrap; padding-bottom: 9px; font-weight: 700; }
-    .photo-thumb { max-height: 120px; border-radius: 8px; margin-top: 6px; display: none; border: 1px solid var(--line); }
-    .inc-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-top: 8px; background: #f8fafc; }
-    .inc-grid { display: grid; gap: 8px; grid-template-columns: 120px 100px 130px 1fr auto; align-items: end; }
-    .hidden { display: none; }
+    table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 560px; }
+    th, td {
+      border-bottom: 1px solid #e2e8f0; padding: 5px 4px; text-align: left;
+      vertical-align: middle; white-space: nowrap;
+    }
+    .row-off td:not(:first-child) { opacity: 0.45; text-decoration: line-through; }
+    .eye-btn { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px; cursor: pointer; font-size: 12px; }
+    .meal-total-row td {
+      background: var(--primary-soft); color: var(--primary); font-weight: 800;
+      border-top: 2px solid #5eead4; border-bottom: 2px solid #5eead4;
+    }
+    .bolus-row { display: flex; gap: 6px; align-items: flex-end; flex-wrap: wrap; }
+    .bolus-hint { font-size: 11px; color: var(--primary); padding-bottom: 6px; font-weight: 700; white-space: nowrap; }
+    .photo-thumb { max-height: 110px; border-radius: 8px; margin-top: 6px; display: none; border: 1px solid var(--line); }
+    .inc-card { border: 1px solid var(--line); border-radius: 9px; padding: 8px; margin-top: 6px; background: #f8fafc; }
+    .inc-grid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); align-items: end; }
+    .hidden { display: none !important; }
 
-    /* 時間軸：左邊只有一條直線，右邊嚴格依指定欄位排版 */
-    .tl-day { margin-bottom: 18px; }
-    .tl-day-head { font-size: 15px; font-weight: 800; color: var(--primary); padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
-    .tl-day-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .tir-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .tir-chip { padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; border: 1px solid var(--line); }
+    .tir-in { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .tir-high { background: var(--high-bg); color: #9a3412; border-color: #fdba74; }
+    .tir-low { background: var(--low-bg); color: #991b1b; border-color: #fca5a5; }
+    .tir-avg { background: #f1f5f9; color: #0f172a; }
+
+    .tl-day {
+      background: #ffffff; border: 2px solid #64748b; border-radius: 14px;
+      padding: 12px; margin-bottom: 18px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+    .tl-day-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      font-size: 15px; font-weight: 800; color: var(--primary);
+      padding-bottom: 6px; border-bottom: 2px solid #cbd5e1; margin-bottom: 6px;
+    }
+    .tl-line { font-size: 12px; color: var(--ink); font-weight: 700; margin-bottom: 3px; }
+    .tl-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .tl-event {
       border-left: 3px solid var(--primary);
-      padding: 4px 0 4px 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
+      padding: 4px 0 4px 10px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
       line-height: 1.5;
     }
     .tl-event.meal { border-left-color: #0f766e; }
     .tl-event.exercise { border-left-color: #0369a1; }
     .tl-event.incident { border-left-color: #b45309; }
     .tl-event.bed { border-left-color: #475569; }
-    .tl-img { max-height: 110px; border-radius: 8px; margin-top: 6px; display: block; border: 1px solid var(--line); }
+    .bg-flag-high { background: var(--high-bg); color: #9a3412; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+    .bg-flag-low { background: var(--low-bg); color: #991b1b; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+    .tl-img { max-height: 100px; border-radius: 7px; margin-top: 5px; display: block; border: 1px solid var(--line); }
 
+    .kpi-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin-top: 8px; }
+    .kpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 8px; }
+    .kpi small { color: var(--muted); font-size: 11px; display: block; }
+    .kpi strong { font-size: 15px; color: var(--primary); }
+
+    .import-msg {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px; font-size: 12px;
+      background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; display: none;
+    }
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 999px;
-      font-weight: 700; font-size: 13px; z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #ffffff; padding: 8px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 12px; z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      white-space: nowrap;
     }
     .toast.show { opacity: 1; }
-    @media (max-width: 640px) {
-      .inc-grid { grid-template-columns: 1fr 1fr; }
+    @media print {
+      header, .nav, .no-print { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+      .card, .tl-day { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <svg width="32" height="32" viewBox="0 0 192 192" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 192 192" aria-hidden="true">
         <rect width="192" height="192" rx="44" fill="#0f766e"/>
         <polygon points="96,26 154,60 154,132 96,166 38,132 38,60" fill="none" stroke="#ffffff" stroke-width="8"/>
         <polyline points="56,112 80,112 96,76 114,132 134,96 148,96" fill="none" stroke="#ccfbf1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -121,922 +170,1140 @@
         <div class="brand-sub" id="saveState">本機儲存就緒</div>
       </div>
     </div>
-    <button class="btn primary sm" id="saveDayBtn">儲存當日</button>
+    <button type="button" class="btn primary sm" id="saveDayBtn">💾 儲存</button>
   </header>
 
   <div class="wrap">
-    <nav class="nav">
-      <button class="active" data-tab="log">控糖矩陣</button>
-      <button data-tab="foods">食材庫</button>
-      <button data-tab="exdb">運動公式</button>
-      <button data-tab="export">匯出與時間軸</button>
+    <nav class="nav" id="mainNav">
+      <button type="button" class="active" data-tab="log">📊 控糖矩陣</button>
+      <button type="button" data-tab="foods">🥗 食材表</button>
+      <button type="button" data-tab="exdb">🏃 運動 MET</button>
+      <button type="button" data-tab="export">📈 圖表</button>
+      <button type="button" data-tab="settings">⚙️ 設定</button>
     </nav>
 
-    <!-- 1. 六欄控糖矩陣（運動在晚餐前） -->
+    <!-- 控糖矩陣 -->
     <section id="tab-log">
       <div class="card">
         <div class="grid">
-          <div><label>日期（自動推算星期）</label><input type="date" id="logDate" /></div>
-          <div>
-            <label>日別型態</label>
-            <select id="dayType">
-              <option value="weekday">平日</option>
-              <option value="holiday">假日</option>
-              <option value="custom">自訂</option>
-            </select>
-          </div>
-          <div><label>推算 ISF (1800/TDD)</label><input type="text" id="computedIsfView" readonly /></div>
+          <div><label>📅 日期</label><input type="date" id="logDate" /></div>
+          <div><label>⚡ ISF (1800/TDD)</label><input type="text" id="computedIsfView" readonly /></div>
+          <div><label>🔥 TDEE</label><input type="text" id="computedTdeeView" readonly /></div>
         </div>
       </div>
 
-      <!-- 1. 早餐 & 2. 午餐 -->
       <div id="mealsTopContainer"></div>
 
-      <!-- 3. 運動（在晚餐前） -->
+      <!-- 運動 -->
       <div class="card">
         <div class="card-head">
-          <strong>3. 運動</strong>
-          <span class="badge" id="exKcalBadge">消耗 0 kcal</span>
+          <strong>🏃 運動</strong>
+          <span class="badge" id="exSummaryBadge">0 min · 0 kcal</span>
         </div>
         <div class="grid">
-          <div>
-            <label>運動模式</label>
-            <select id="exMode">
-              <option value="weekday">平日</option>
-              <option value="holiday">假日</option>
-              <option value="custom">自訂</option>
-            </select>
-          </div>
-          <div><label>時間</label><input type="time" id="eTime" value="17:00" /></div>
-          <div><label>血糖</label><input type="number" id="eBg" inputmode="numeric" /></div>
+          <div><label>⏰ 時間</label><input type="time" id="eTime" value="17:00" /></div>
+          <div><label>🩸 血糖</label><input type="number" id="eBg" inputmode="numeric" /></div>
+          <div><label>📍 距離備註</label><input type="text" id="eDistNote" placeholder="例如：頭前溪河岸13km" /></div>
         </div>
         <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>啟用</th><th>運動種類</th><th>時間(min)</th><th>距離(km)</th><th>消耗(kcal)</th><th></th></tr></thead>
+          <table class="meal-tbl" style="min-width:580px;">
+            <colgroup>
+              <col style="width:46px"><col style="width:130px"><col style="width:74px">
+              <col style="width:76px"><col style="width:78px"><col style="width:82px"><col style="width:50px">
+            </colgroup>
+            <thead><tr><th>啟用</th><th>項目</th><th>MET</th><th>分</th><th>km</th><th>kcal</th><th>刪</th></tr></thead>
             <tbody id="exRowsBody"></tbody>
+            <tfoot id="exRowsFoot"></tfoot>
           </table>
         </div>
-        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button class="btn sm primary" id="addExRowBtn">+ 新增運動項目</button>
-          <input type="text" id="eDetail" placeholder="自訂運動備註（選填）" style="flex:1;min-width:180px;" />
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn sm primary" id="addExRowBtn">➕ 新增運動</button>
+          <input type="text" id="eDetail" placeholder="補充備註" style="flex:1;min-width:140px;" />
         </div>
       </div>
 
-      <!-- 4. 晚餐 -->
       <div id="mealDinnerContainer"></div>
 
-      <!-- 5. 睡前 -->
+      <!-- 睡前 -->
       <div class="card">
-        <div class="card-head"><strong>5. 睡前</strong></div>
+        <div class="card-head"><strong>🌙 睡前</strong></div>
         <div class="grid">
-          <div><label>時間</label><input type="time" id="bedTime" value="23:00" /></div>
-          <div><label>血糖</label><input type="number" id="bedBg" inputmode="numeric" /></div>
-          <div><label>長效劑量 (u)</label><input type="number" id="bedIns" value="5" step="0.5" /></div>
+          <div><label>⏰ 時間</label><input type="time" id="bedTime" value="23:00" /></div>
+          <div><label>🩸 血糖</label><input type="number" id="bedBg" inputmode="numeric" /></div>
+          <div><label>💉 長效 (u)</label><input type="number" id="bedIns" value="5" step="0.5" /></div>
         </div>
       </div>
 
-      <!-- 6. 臨時狀況 -->
+      <!-- 臨時狀況 -->
       <div class="card">
         <div class="card-head">
-          <strong>6. 臨時狀況描述</strong>
-          <button class="btn primary sm" id="addIncidentBtn">+ 新增臨時狀況</button>
+          <strong>⚠️ 臨時狀況</strong>
+          <button type="button" class="btn primary sm" id="addIncidentBtn">➕ 新增</button>
         </div>
         <div id="incidentsContainer"></div>
       </div>
+    </section>
+
+    <!-- 食材表 -->
+    <section id="tab-foods" class="hidden">
+      <div class="card">
+        <div class="card-head"><strong id="foodFormTitle">➕ 新增／編輯食材（每 100g）</strong></div>
+        <div class="grid">
+          <div><label>名稱</label><input type="text" id="newFoodName" /></div>
+          <div>
+            <label>分類</label>
+            <select id="newFoodCat">
+              <option value="蛋豆魚肉">蛋豆魚肉</option>
+              <option value="全穀雜糧">全穀雜糧</option>
+              <option value="蔬菜類">蔬菜類</option>
+              <option value="水果類">水果類</option>
+              <option value="堅果油脂">堅果油脂</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div><label>預設(g)</label><input type="number" id="newFoodG" value="100" /></div>
+          <div><label>碳水</label><input type="number" id="newFoodCarb" step="0.1" value="0" /></div>
+          <div><label>纖維</label><input type="number" id="newFoodFiber" step="0.1" value="0" /></div>
+          <div><label>蛋白</label><input type="number" id="newFoodProt" step="0.1" value="0" /></div>
+          <div><label>脂肪</label><input type="number" id="newFoodFat" step="0.1" value="0" /></div>
+          <div><label>熱量</label><input type="number" id="newFoodKcal" step="0.1" value="0" /></div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn primary" id="addFoodDbBtn">💾 儲存食材</button>
+          <button type="button" class="btn" id="cancelFoodEditBtn" style="display:none;">取消編輯</button>
+        </div>
+      </div>
+      <div class="card"><div class="tbl-wrap"><table class="data-tbl" id="foodDbTable"></table></div></div>
+    </section>
+
+    <!-- 運動 MET 表 -->
+    <section id="tab-exdb" class="hidden">
+      <div class="card">
+        <div class="card-head"><strong id="exFormTitle">➕ 新增／編輯運動 MET</strong></div>
+        <div class="grid">
+          <div><label>運動名稱</label><input type="text" id="newExName" placeholder="例如：游泳" /></div>
+          <div><label>MET 值</label><input type="number" id="newExMet" step="0.1" value="7.0" /></div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn primary" id="addExDbBtn">💾 儲存 MET</button>
+          <button type="button" class="btn" id="cancelExEditBtn" style="display:none;">取消編輯</button>
+        </div>
+      </div>
+      <div class="card"><div class="tbl-wrap"><table class="data-tbl" id="exDbTable"></table></div></div>
+    </section>
+
+    <!-- 圖表 -->
+    <section id="tab-export" class="hidden">
+      <div class="card no-print">
+        <div class="grid">
+          <div>
+            <label>📆 日期區間</label>
+            <select id="exportRange">
+              <option value="1">1 日</option>
+              <option value="2">2 日</option>
+              <option value="3">3 日</option>
+              <option value="5">5 日</option>
+              <option value="7" selected>7 日</option>
+              <option value="14">14 日</option>
+              <option value="30">30 日</option>
+              <option value="90">90 日</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;">
+            <button type="button" class="btn primary" id="exportCsvBtn">📄 匯出 CSV</button>
+            <button type="button" class="btn" id="printReportBtn">🖨️ 匯出 PDF</button>
+            <label class="btn" style="margin:0;cursor:pointer;">
+              📥 匯入 CSV<input type="file" id="importCsvInput" accept=".csv,text/csv" style="display:none;" />
+            </label>
+          </div>
+        </div>
+        <div class="badge" id="exportRangeLabel" style="margin-top:8px;display:inline-block;"></div>
+        <div class="import-msg" id="importMsg"></div>
+      </div>
 
       <div class="card">
+        <div class="card-head">
+          <strong id="chartTitle">📉 血糖波動趨勢圖（CGM 區間）</strong>
+          <span class="badge" id="chartModeBadge">TIR + 趨勢</span>
+        </div>
+        <div class="tir-bar" id="tirBar"></div>
+        <svg id="bgAxisChart" viewBox="0 0 820 290" style="width:100%;background:#ffffff;border-radius:10px;border:1px solid var(--line);"></svg>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><strong>🕒 事件時間軸</strong></div>
+        <div id="timelineContainer"></div>
+      </div>
+    </section>
+
+    <!-- 設定 -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <div class="card-head"><strong>🧮 身體數據與 BMR / TDEE</strong></div>
         <div class="grid">
-          <div><label>目標血糖</label><input type="number" id="cfgTarget" value="110" /></div>
+          <div><label>⚖️ 體重 (kg)</label><input type="number" id="cfgWeight" step="0.1" value="43.0" /></div>
+          <div><label>🎂 年齡</label><input type="number" id="cfgAge" step="0.5" value="17.5" /></div>
+          <div><label>📏 身高 (cm)</label><input type="number" id="cfgHeight" step="0.5" value="150" /></div>
           <div>
-            <label>劑量進位</label>
+            <label>🧬 性別</label>
+            <select id="cfgSex">
+              <option value="female" selected>女性</option>
+              <option value="male">男性</option>
+            </select>
+          </div>
+          <div>
+            <label>🏃 活動係數</label>
+            <select id="cfgAct">
+              <option value="1.2">1.2 久坐</option>
+              <option value="1.375">1.375 輕度</option>
+              <option value="1.55" selected>1.55 中度</option>
+              <option value="1.725">1.725 高度</option>
+            </select>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><small>BMR</small><strong id="bmrVal">-</strong></div>
+          <div class="kpi"><small>TDEE</small><strong id="tdeeVal">-</strong></div>
+          <div class="kpi"><small>ISF</small><strong id="isfVal">-</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><strong>💉 ICR / ISF 參數</strong></div>
+        <div class="grid">
+          <div><label>🎯 目標血糖</label><input type="number" id="cfgTarget" value="110" /></div>
+          <div>
+            <label>🔢 劑量進位</label>
             <select id="cfgRound">
               <option value="none">不進位</option>
               <option value="half">0.5u</option>
               <option value="int" selected>整數 1u</option>
             </select>
           </div>
-          <div><label>平日 早餐 CI</label><input type="number" id="ciWdB" step="0.5" value="7.4" /></div>
-          <div><label>平日 午餐 CI</label><input type="number" id="ciWdL" step="0.5" value="7.1" /></div>
-          <div><label>平日 晚餐 CI</label><input type="number" id="ciWdD" step="0.5" value="7.6" /></div>
-          <div><label>假日 早餐 CI</label><input type="number" id="ciHdB" step="0.5" value="8.0" /></div>
-          <div><label>假日 午餐 CI</label><input type="number" id="ciHdL" step="0.5" value="8.0" /></div>
-          <div><label>假日 晚餐 CI</label><input type="number" id="ciHdD" step="0.5" value="8.5" /></div>
+          <div><label>平日 早 CI</label><input type="number" id="ciWdB" step="0.5" value="7.4" /></div>
+          <div><label>平日 午 CI</label><input type="number" id="ciWdL" step="0.5" value="7.1" /></div>
+          <div><label>平日 晚 CI</label><input type="number" id="ciWdD" step="0.5" value="7.6" /></div>
+          <div><label>假日 早 CI</label><input type="number" id="ciHdB" step="0.5" value="8.0" /></div>
+          <div><label>假日 午 CI</label><input type="number" id="ciHdL" step="0.5" value="8.0" /></div>
+          <div><label>假日 晚 CI</label><input type="number" id="ciHdD" step="0.5" value="8.5" /></div>
         </div>
-        <div style="margin-top:10px;"><button class="btn primary" id="saveSettingsBtn">儲存 ICR/ISF 設定</button></div>
-      </div>
-    </section>
-
-    <!-- 2. 獨立食材庫（完整收錄 Excel 45 項） -->
-    <section id="tab-foods" class="hidden">
-      <div class="card">
-        <div class="card-head"><strong>新增食材（每 100g）</strong></div>
-        <div class="grid">
-          <div><label>名稱</label><input type="text" id="newFoodName" /></div>
-          <div><label>分類</label><input type="text" id="newFoodCat" value="其他" /></div>
-          <div><label>預設重量 (g)</label><input type="number" id="newFoodG" value="100" /></div>
-          <div><label>碳水 (g)</label><input type="number" id="newFoodCarb" step="0.1" value="0" /></div>
-          <div><label>纖維 (g)</label><input type="number" id="newFoodFiber" step="0.1" value="0" /></div>
-          <div><label>蛋白 (g)</label><input type="number" id="newFoodProt" step="0.1" value="0" /></div>
-          <div><label>脂肪 (g)</label><input type="number" id="newFoodFat" step="0.1" value="0" /></div>
-          <div><label>熱量 (kcal)</label><input type="number" id="newFoodKcal" step="0.1" value="0" /></div>
-        </div>
-        <div style="margin-top:10px;"><button class="btn primary" id="addFoodDbBtn">新增食材</button></div>
-      </div>
-      <div class="card"><div class="tbl-wrap"><table id="foodDbTable"></table></div></div>
-    </section>
-
-    <!-- 3. 運動消耗公式表 -->
-    <section id="tab-exdb" class="hidden">
-      <div class="card">
-        <div class="card-head"><strong>新增運動消耗公式</strong></div>
-        <div class="grid">
-          <div><label>運動名稱</label><input type="text" id="newExName" placeholder="例如：游泳" /></div>
-          <div><label>每分鐘 kcal</label><input type="number" id="newExPerMin" step="0.1" value="8" /></div>
-          <div><label>每公里 kcal</label><input type="number" id="newExPerKm" step="0.1" value="0" /></div>
-        </div>
-        <div style="margin-top:10px;"><button class="btn primary" id="addExDbBtn">新增運動種類</button></div>
-      </div>
-      <div class="card"><div class="tbl-wrap"><table id="exDbTable"></table></div></div>
-    </section>
-
-    <!-- 4. 匯出與時間軸 -->
-    <section id="tab-export" class="hidden">
-      <div class="card">
-        <div class="grid">
-          <div>
-            <label>匯出區間</label>
-            <select id="exportRange">
-              <option value="1">1 日</option>
-              <option value="2">2 日</option>
-              <option value="3">3 日</option>
-              <option value="7">1 週</option>
-              <option value="14">2 週</option>
-              <option value="30" selected>1 個月</option>
-              <option value="90">3 個月</option>
-            </select>
-          </div>
-          <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
-            <button class="btn primary" id="exportCsvBtn">匯出 CSV（每日空行）</button>
-            <button class="btn" id="exportJsonBtn">備份 JSON</button>
-            <button class="btn" id="printReportBtn">列印／存 PDF</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><strong>血糖波動趨勢圖（含座標軸）</strong></div>
-        <svg id="bgAxisChart" viewBox="0 0 820 260" style="width:100%;background:#ffffff;border-radius:10px;border:1px solid var(--line);"></svg>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><strong>事件時間軸</strong></div>
-        <div id="timelineContainer"></div>
+        <div style="margin-top:8px;"><button type="button" class="btn primary" id="saveSettingsBtn">💾 儲存設定</button></div>
       </div>
     </section>
   </div>
 
+  <datalist id="foodSearchList"></datalist>
   <div class="toast" id="toast"></div>
 
   <script>
-    const DB_KEY = 'gm_foods_v5';
-    const EXDB_KEY = 'gm_exdb_v5';
-    const TEMPLATES_KEY = 'gm_templates_v5';
-    const DAYS_KEY = 'gm_days_v5';
-    const CFG_KEY = 'gm_cfg_v5';
+    (function () {
+      const DB_KEY = 'gm_foods_v8';
+      const EXDB_KEY = 'gm_exdb_v8';
+      const TEMPLATES_KEY = 'gm_templates_v8';
+      const DAYS_KEY = 'gm_days_v8';
+      const CFG_KEY = 'gm_cfg_v8';
 
-    // Excel「食材營養成分表」完整 45 項（每 100g 基準）
-    const EXCEL_FOODS = {
-      '雞蛋': { cat: '蛋豆魚肉', defaultG: 110, carb: 1.5, fiber: 0, prot: 12.5, fat: 8.6, kcal: 133.4 },
-      '水煮蛋': { cat: '蛋豆魚肉', defaultG: 110, carb: 1.5, fiber: 0, prot: 12.5, fat: 8.6, kcal: 133.4 },
-      '黃仁黑豆': { cat: '蛋豆魚肉', defaultG: 22, carb: 40.3, fiber: 18.0, prot: 20.6, fat: 2.1, kcal: 190.5 },
-      '青仁黑豆': { cat: '蛋豆魚肉', defaultG: 20, carb: 34.4, fiber: 16.5, prot: 37.0, fat: 13.4, kcal: 340.2 },
-      '板豆腐': { cat: '蛋豆魚肉', defaultG: 250, carb: 2.2, fiber: 1.4, prot: 8.0, fat: 3.4, kcal: 65.8 },
-      '扁鱈': { cat: '蛋豆魚肉', defaultG: 145, carb: 0, fiber: 0, prot: 13.2, fat: 16.1, kcal: 197.7 },
-      '鮭魚': { cat: '蛋豆魚肉', defaultG: 100, carb: 0, fiber: 0, prot: 20.2, fat: 14.0, kcal: 206.8 },
-      '北洋鯖魚片': { cat: '蛋豆魚肉', defaultG: 100, carb: 0, fiber: 0, prot: 16.2, fat: 26.1, kcal: 299.7 },
-      '鱸魚': { cat: '蛋豆魚肉', defaultG: 130, carb: 0, fiber: 0, prot: 19.1, fat: 0.7, kcal: 82.7 },
-      '虱目魚柳': { cat: '蛋豆魚肉', defaultG: 120, carb: 0.3, fiber: 0, prot: 18.0, fat: 6.0, kcal: 127.2 },
-      '土魠魚': { cat: '蛋豆魚肉', defaultG: 120, carb: 0, fiber: 0, prot: 19.5, fat: 6.5, kcal: 136.5 },
-      '雞胸肉': { cat: '蛋豆魚肉', defaultG: 120, carb: 0, fiber: 0, prot: 23.3, fat: 1.2, kcal: 104.0 },
-      '排骨': { cat: '蛋豆魚肉', defaultG: 120, carb: 0, fiber: 0, prot: 17.5, fat: 21.0, kcal: 259.0 },
-      '地瓜57號': { cat: '全穀雜糧', defaultG: 190, carb: 27.8, fiber: 2.5, prot: 1.2, fat: 0.2, kcal: 107.8 },
-      '地瓜(紅肉)': { cat: '全穀雜糧', defaultG: 190, carb: 25.4, fiber: 2.4, prot: 1.2, fat: 0.2, kcal: 98.6 },
-      '紫地瓜': { cat: '全穀雜糧', defaultG: 190, carb: 28.5, fiber: 2.8, prot: 1.4, fat: 0.2, kcal: 110.2 },
-      '紫米飯(2.5米+3.7水)': { cat: '全穀雜糧', defaultG: 250, carb: 31.9, fiber: 0.4, prot: 2.2, fat: 0.2, kcal: 136.6 },
-      '紫米飯(1.5米+2.6水)': { cat: '全穀雜糧', defaultG: 250, carb: 28.7, fiber: 0.3, prot: 2.0, fat: 0.2, kcal: 123.4 },
-      '紫米飯(1.2米+2.2水)': { cat: '全穀雜糧', defaultG: 200, carb: 27.7, fiber: 0.3, prot: 1.9, fat: 0.2, kcal: 119.0 },
-      '白米(生重)': { cat: '全穀雜糧', defaultG: 100, carb: 80.7, fiber: 0.5, prot: 5.1, fat: 0.3, kcal: 343.9 },
-      '黑米(生重)': { cat: '全穀雜糧', defaultG: 100, carb: 70.1, fiber: 4.9, prot: 9.3, fat: 3.3, kcal: 327.7 },
-      '蓮子': { cat: '全穀雜糧', defaultG: 30, carb: 64.5, fiber: 14.0, prot: 17.8, fat: 2.0, kcal: 291.2 },
-      '蓮藕': { cat: '全穀雜糧', defaultG: 100, carb: 16.2, fiber: 2.0, prot: 2.6, fat: 0.1, kcal: 68.1 },
-      '山藥': { cat: '全穀雜糧', defaultG: 100, carb: 16.5, fiber: 1.0, prot: 1.7, fat: 0.1, kcal: 69.7 },
-      '南瓜': { cat: '全穀雜糧', defaultG: 150, carb: 9.1, fiber: 1.5, prot: 1.3, fat: 0.2, kcal: 37.4 },
-      '蘋果': { cat: '水果類', defaultG: 63, carb: 13.8, fiber: 1.8, prot: 0.2, fat: 0.2, kcal: 50.6 },
-      '芭樂': { cat: '水果類', defaultG: 150, carb: 9.8, fiber: 3.3, prot: 0.7, fat: 0.1, kcal: 29.7 },
-      '高麗菜': { cat: '蔬菜類', defaultG: 250, carb: 5.0, fiber: 1.4, prot: 1.3, fat: 0.1, kcal: 20.5 },
-      '山菠菜': { cat: '蔬菜類', defaultG: 250, carb: 2.6, fiber: 1.6, prot: 1.8, fat: 0.2, kcal: 13.0 },
-      '荷葉白菜': { cat: '蔬菜類', defaultG: 250, carb: 2.5, fiber: 1.3, prot: 1.4, fat: 0.2, kcal: 12.2 },
-      '花椰菜': { cat: '蔬菜類', defaultG: 250, carb: 3.8, fiber: 2.2, prot: 3.7, fat: 0.2, kcal: 23.0 },
-      '大黃瓜': { cat: '蔬菜類', defaultG: 250, carb: 3.3, fiber: 0.8, prot: 0.7, fat: 0.1, kcal: 13.7 },
-      '萵苣': { cat: '蔬菜類', defaultG: 250, carb: 2.9, fiber: 1.4, prot: 1.3, fat: 0.2, kcal: 13.0 },
-      '茄子': { cat: '蔬菜類', defaultG: 250, carb: 5.7, fiber: 2.3, prot: 1.1, fat: 0.1, kcal: 18.9 },
-      '小黃瓜': { cat: '蔬菜類', defaultG: 250, carb: 3.2, fiber: 0.9, prot: 0.8, fat: 0.1, kcal: 13.3 },
-      '白蘿蔔': { cat: '蔬菜類', defaultG: 250, carb: 4.1, fiber: 1.1, prot: 0.7, fat: 0.1, kcal: 15.7 },
-      '四季豆': { cat: '蔬菜類', defaultG: 250, carb: 4.6, fiber: 2.7, prot: 1.9, fat: 0.2, kcal: 17.0 },
-      '牛蒡': { cat: '蔬菜類', defaultG: 250, carb: 18.7, fiber: 5.1, prot: 2.6, fat: 0.1, kcal: 65.7 },
-      '杏包菇': { cat: '蔬菜類', defaultG: 250, carb: 6.0, fiber: 2.5, prot: 2.5, fat: 0.2, kcal: 25.8 },
-      '木耳': { cat: '蔬菜類', defaultG: 250, carb: 6.7, fiber: 5.5, prot: 1.3, fat: 0.2, kcal: 11.8 },
-      '杏仁': { cat: '堅果油脂', defaultG: 20, carb: 18.5, fiber: 12.1, prot: 21.1, fat: 52.9, kcal: 586.1 },
-      '胡桃': { cat: '堅果油脂', defaultG: 15, carb: 13.9, fiber: 6.7, prot: 9.2, fat: 65.2, kcal: 652.4 },
-      '高鈣芝麻粉': { cat: '堅果油脂', defaultG: 15, carb: 20.5, fiber: 11.8, prot: 23.8, fat: 49.6, kcal: 576.4 },
-      '黑芝麻粉': { cat: '堅果油脂', defaultG: 15, carb: 20.5, fiber: 11.8, prot: 23.8, fat: 49.6, kcal: 576.4 },
-      '酪梨': { cat: '堅果油脂', defaultG: 50, carb: 8.5, fiber: 6.7, prot: 2.0, fat: 14.7, kcal: 147.5 },
-      '橄欖油': { cat: '堅果油脂', defaultG: 5, carb: 0, fiber: 0, prot: 0, fat: 100.0, kcal: 900.0 }
-    };
-
-    const DEFAULT_EX_DB = {
-      '跑步': { perMin: 9.0, perKm: 62.0 },
-      '重訓': { perMin: 6.0, perKm: 0 },
-      '橢圓機': { perMin: 7.5, perKm: 0 },
-      '跳繩': { perMin: 11.0, perKm: 0 },
-      '卷腹': { perMin: 4.0, perKm: 0 },
-      '休息': { perMin: 0, perKm: 0 }
-    };
-
-    // 依星期預設運動明細（一~日）
-    const WEEKDAY_EX_ROWS = {
-      1: [{ type: '跑步', min: 45, km: 0, enabled: true }, { type: '卷腹', min: 10, km: 0, enabled: true }],
-      2: [{ type: '跳繩', min: 5, km: 0, enabled: true }, { type: '重訓', min: 40, km: 0, enabled: true }, { type: '橢圓機', min: 15, km: 0, enabled: true }],
-      3: [{ type: '跑步', min: 45, km: 0, enabled: true }, { type: '卷腹', min: 10, km: 0, enabled: true }],
-      4: [{ type: '休息', min: 0, km: 0, enabled: true }],
-      5: [{ type: '跳繩', min: 5, km: 0, enabled: true }, { type: '重訓', min: 40, km: 0, enabled: true }, { type: '橢圓機', min: 15, km: 0, enabled: true }],
-      6: [{ type: '跑步', min: 0, km: 13, enabled: true }],
-      0: [{ type: '橢圓機', min: 60, km: 0, enabled: true }]
-    };
-
-    const DEFAULT_TEMPLATES = {
-      breakfast: {
-        weekday: [
-          { food: '水煮蛋', grams: 110, enabled: true },
-          { food: '黃仁黑豆', grams: 22, enabled: true },
-          { food: '蘋果', grams: 130, enabled: true },
-          { food: '紫米飯(1.5米+2.6水)', grams: 110, enabled: true },
-          { food: '高麗菜', grams: 150, enabled: true }
-        ],
-        holiday: [
-          { food: '水煮蛋', grams: 110, enabled: true },
-          { food: '地瓜57號', grams: 190, enabled: true },
-          { food: '高麗菜', grams: 250, enabled: true }
-        ],
-        custom: [{ food: '水煮蛋', grams: 110, enabled: true }]
-      },
-      lunch: {
-        weekday: [
-          { food: '山菠菜', grams: 250, enabled: true },
-          { food: '紫米飯(1.5米+2.6水)', grams: 215, enabled: true },
-          { food: '排骨', grams: 100, enabled: true }
-        ],
-        holiday: [
-          { food: '紫米飯(1.5米+2.6水)', grams: 180, enabled: true },
-          { food: '排骨', grams: 120, enabled: true }
-        ],
-        custom: [{ food: '排骨', grams: 100, enabled: true }]
-      },
-      dinner: {
-        weekday: [
-          { food: '板豆腐', grams: 225, enabled: true },
-          { food: '荷葉白菜', grams: 150, enabled: true },
-          { food: '紫米飯(1.5米+2.6水)', grams: 220, enabled: true },
-          { food: '高鈣芝麻粉', grams: 15, enabled: true }
-        ],
-        holiday: [
-          { food: '板豆腐', grams: 250, enabled: true },
-          { food: '紫米飯(1.5米+2.6水)', grams: 200, enabled: true }
-        ],
-        custom: [{ food: '板豆腐', grams: 225, enabled: true }]
-      }
-    };
-
-    const clone = (o) => JSON.parse(JSON.stringify(o));
-    let foodsDb = { ...clone(EXCEL_FOODS), ...(JSON.parse(localStorage.getItem(DB_KEY) || '{}')) };
-    let exDb = { ...clone(DEFAULT_EX_DB), ...(JSON.parse(localStorage.getItem(EXDB_KEY) || '{}')) };
-    let mealTemplates = JSON.parse(localStorage.getItem(TEMPLATES_KEY) || 'null') || clone(DEFAULT_TEMPLATES);
-    let daysStore = JSON.parse(localStorage.getItem(DAYS_KEY) || 'null') || {};
-    let cfg = JSON.parse(localStorage.getItem(CFG_KEY) || 'null') || {
-      target: 110, round: 'int',
-      ciWdB: 7.4, ciWdL: 7.1, ciWdD: 7.6,
-      ciHdB: 8.0, ciHdL: 8.0, ciHdD: 8.5
-    };
-
-    let activeDate = new Date().toISOString().slice(0, 10);
-    let dayPhotos = { breakfast: '', lunch: '', dinner: '' }; // 僅當次記憶體，不寫入模式/跨日儲存
-    let draftDay = makeFreshDay(activeDate, 'weekday');
-
-    function makeFreshDay(dateStr, dayType) {
-      const wd = new Date(dateStr + 'T00:00:00').getDay();
-      const mode = dayType || 'weekday';
-      const tplKey = mode === 'holiday' ? 'holiday' : 'weekday';
-      return {
-        date: dateStr,
-        dayType: mode,
-        meals: {
-          breakfast: { mode: tplKey, time: '07:20', bg: '', ins: 12, rows: clone(mealTemplates.breakfast[tplKey]) },
-          lunch: { mode: tplKey, time: '12:10', bg: '', ins: 9, rows: clone(mealTemplates.lunch[tplKey]) },
-          dinner: { mode: tplKey, time: '19:30', bg: '', ins: 9, rows: clone(mealTemplates.dinner[tplKey]) }
-        },
-        exercise: {
-          mode: tplKey,
-          time: '17:00',
-          bg: '',
-          detail: wd === 6 ? '頭前溪河岸13km' : '',
-          rows: clone(WEEKDAY_EX_ROWS[wd] || [{ type: '休息', min: 0, km: 0, enabled: true }])
-        },
-        bed: { time: '23:00', bg: '', ins: 5 },
-        incidents: []
+      const EXCEL_FOODS = {
+        '雞蛋': { cat: '蛋豆魚肉', defaultG: 110, carb: 1.5, fiber: 0, prot: 12.5, fat: 8.6, kcal: 133.4 },
+        '水煮蛋': { cat: '蛋豆魚肉', defaultG: 110, carb: 1.5, fiber: 0, prot: 12.5, fat: 8.6, kcal: 133.4 },
+        '黃仁黑豆': { cat: '蛋豆魚肉', defaultG: 22, carb: 40.3, fiber: 18.0, prot: 20.6, fat: 2.1, kcal: 190.5 },
+        '青仁黑豆': { cat: '蛋豆魚肉', defaultG: 20, carb: 34.4, fiber: 16.5, prot: 37.0, fat: 13.4, kcal: 340.2 },
+        '板豆腐': { cat: '蛋豆魚肉', defaultG: 250, carb: 2.2, fiber: 1.4, prot: 8.0, fat: 3.4, kcal: 65.8 },
+        '扁鱈': { cat: '蛋豆魚肉', defaultG: 145, carb: 0, fiber: 0, prot: 13.2, fat: 16.1, kcal: 197.7 },
+        '鮭魚': { cat: '蛋豆魚肉', defaultG: 100, carb: 0, fiber: 0, prot: 20.2, fat: 14.0, kcal: 206.8 },
+        '北洋鯖魚片': { cat: '蛋豆魚肉', defaultG: 100, carb: 0, fiber: 0, prot: 16.2, fat: 26.1, kcal: 299.7 },
+        '鱸魚': { cat: '蛋豆魚肉', defaultG: 130, carb: 0, fiber: 0, prot: 19.1, fat: 0.7, kcal: 82.7 },
+        '虱目魚柳': { cat: '蛋豆魚肉', defaultG: 120, carb: 0.3, fiber: 0, prot: 18.0, fat: 6.0, kcal: 127.2 },
+        '土魠魚': { cat: '蛋豆魚肉', defaultG: 120, carb: 0, fiber: 0, prot: 19.5, fat: 6.5, kcal: 136.5 },
+        '雞胸肉': { cat: '蛋豆魚肉', defaultG: 120, carb: 0, fiber: 0, prot: 23.3, fat: 1.2, kcal: 104.0 },
+        '排骨': { cat: '蛋豆魚肉', defaultG: 120, carb: 0, fiber: 0, prot: 17.5, fat: 21.0, kcal: 259.0 },
+        '地瓜57號': { cat: '全穀雜糧', defaultG: 190, carb: 27.8, fiber: 2.5, prot: 1.2, fat: 0.2, kcal: 107.8 },
+        '地瓜(紅肉)': { cat: '全穀雜糧', defaultG: 190, carb: 25.4, fiber: 2.4, prot: 1.2, fat: 0.2, kcal: 98.6 },
+        '紫地瓜': { cat: '全穀雜糧', defaultG: 190, carb: 28.5, fiber: 2.8, prot: 1.4, fat: 0.2, kcal: 110.2 },
+        '紫米飯(2.5米+3.7水)': { cat: '全穀雜糧', defaultG: 250, carb: 31.9, fiber: 0.4, prot: 2.2, fat: 0.2, kcal: 136.6 },
+        '紫米飯(1.5米+2.6水)': { cat: '全穀雜糧', defaultG: 250, carb: 28.7, fiber: 0.3, prot: 2.0, fat: 0.2, kcal: 123.4 },
+        '紫米飯(1.2米+2.2水)': { cat: '全穀雜糧', defaultG: 200, carb: 27.7, fiber: 0.3, prot: 1.9, fat: 0.2, kcal: 119.0 },
+        '白米(生重)': { cat: '全穀雜糧', defaultG: 100, carb: 80.7, fiber: 0.5, prot: 5.1, fat: 0.3, kcal: 343.9 },
+        '黑米(生重)': { cat: '全穀雜糧', defaultG: 100, carb: 70.1, fiber: 4.9, prot: 9.3, fat: 3.3, kcal: 327.7 },
+        '蓮子': { cat: '全穀雜糧', defaultG: 30, carb: 64.5, fiber: 14.0, prot: 17.8, fat: 2.0, kcal: 291.2 },
+        '蓮藕': { cat: '全穀雜糧', defaultG: 100, carb: 16.2, fiber: 2.0, prot: 2.6, fat: 0.1, kcal: 68.1 },
+        '山藥': { cat: '全穀雜糧', defaultG: 100, carb: 16.5, fiber: 1.0, prot: 1.7, fat: 0.1, kcal: 69.7 },
+        '南瓜': { cat: '全穀雜糧', defaultG: 150, carb: 9.1, fiber: 1.5, prot: 1.3, fat: 0.2, kcal: 37.4 },
+        '蘋果': { cat: '水果類', defaultG: 63, carb: 13.8, fiber: 1.8, prot: 0.2, fat: 0.2, kcal: 50.6 },
+        '芭樂': { cat: '水果類', defaultG: 150, carb: 9.8, fiber: 3.3, prot: 0.7, fat: 0.1, kcal: 29.7 },
+        '香蕉': { cat: '水果類', defaultG: 100, carb: 22.8, fiber: 1.6, prot: 1.1, fat: 0.2, kcal: 89.0 },
+        '葡萄糖錠': { cat: '其他', defaultG: 15, carb: 95.0, fiber: 0, prot: 0, fat: 0, kcal: 380.0 },
+        '高麗菜': { cat: '蔬菜類', defaultG: 250, carb: 5.0, fiber: 1.4, prot: 1.3, fat: 0.1, kcal: 20.5 },
+        '山菠菜': { cat: '蔬菜類', defaultG: 250, carb: 2.6, fiber: 1.6, prot: 1.8, fat: 0.2, kcal: 13.0 },
+        '荷葉白菜': { cat: '蔬菜類', defaultG: 250, carb: 2.5, fiber: 1.3, prot: 1.4, fat: 0.2, kcal: 12.2 },
+        '花椰菜': { cat: '蔬菜類', defaultG: 250, carb: 3.8, fiber: 2.2, prot: 3.7, fat: 0.2, kcal: 23.0 },
+        '大黃瓜': { cat: '蔬菜類', defaultG: 250, carb: 3.3, fiber: 0.8, prot: 0.7, fat: 0.1, kcal: 13.7 },
+        '萵苣': { cat: '蔬菜類', defaultG: 250, carb: 2.9, fiber: 1.4, prot: 1.3, fat: 0.2, kcal: 13.0 },
+        '茄子': { cat: '蔬菜類', defaultG: 250, carb: 5.7, fiber: 2.3, prot: 1.1, fat: 0.1, kcal: 18.9 },
+        '小黃瓜': { cat: '蔬菜類', defaultG: 250, carb: 3.2, fiber: 0.9, prot: 0.8, fat: 0.1, kcal: 13.3 },
+        '白蘿蔔': { cat: '蔬菜類', defaultG: 250, carb: 4.1, fiber: 1.1, prot: 0.7, fat: 0.1, kcal: 15.7 },
+        '四季豆': { cat: '蔬菜類', defaultG: 250, carb: 4.6, fiber: 2.7, prot: 1.9, fat: 0.2, kcal: 17.0 },
+        '牛蒡': { cat: '蔬菜類', defaultG: 250, carb: 18.7, fiber: 5.1, prot: 2.6, fat: 0.1, kcal: 65.7 },
+        '杏包菇': { cat: '蔬菜類', defaultG: 250, carb: 6.0, fiber: 2.5, prot: 2.5, fat: 0.2, kcal: 25.8 },
+        '木耳': { cat: '蔬菜類', defaultG: 250, carb: 6.7, fiber: 5.5, prot: 1.3, fat: 0.2, kcal: 11.8 },
+        '杏仁': { cat: '堅果油脂', defaultG: 20, carb: 18.5, fiber: 12.1, prot: 21.1, fat: 52.9, kcal: 586.1 },
+        '胡桃': { cat: '堅果油脂', defaultG: 15, carb: 13.9, fiber: 6.7, prot: 9.2, fat: 65.2, kcal: 652.4 },
+        '高鈣芝麻粉': { cat: '堅果油脂', defaultG: 15, carb: 20.5, fiber: 11.8, prot: 23.8, fat: 49.6, kcal: 576.4 },
+        '黑芝麻粉': { cat: '堅果油脂', defaultG: 15, carb: 20.5, fiber: 11.8, prot: 23.8, fat: 49.6, kcal: 576.4 },
+        '酪梨': { cat: '堅果油脂', defaultG: 50, carb: 8.5, fiber: 6.7, prot: 2.0, fat: 14.7, kcal: 147.5 },
+        '橄欖油': { cat: '堅果油脂', defaultG: 5, carb: 0, fiber: 0, prot: 0, fat: 100.0, kcal: 900.0 }
       };
-    }
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(showToast._tm);
-      showToast._tm = setTimeout(() => t.classList.remove('show'), 1800);
-    }
-
-    function flushSave(showMsg = false) {
-      draftDay.exercise.time = document.getElementById('eTime').value;
-      draftDay.exercise.bg = document.getElementById('eBg').value;
-      draftDay.exercise.detail = document.getElementById('eDetail').value;
-      draftDay.bed.time = document.getElementById('bedTime').value;
-      draftDay.bed.bg = document.getElementById('bedBg').value;
-      draftDay.bed.ins = Number(document.getElementById('bedIns').value) || 0;
-
-      // 儲存該日完整快照（不含照片）
-      daysStore[activeDate] = clone(draftDay);
-      localStorage.setItem(DAYS_KEY, JSON.stringify(daysStore));
-      localStorage.setItem(TEMPLATES_KEY, JSON.stringify(mealTemplates));
-      localStorage.setItem(DB_KEY, JSON.stringify(foodsDb));
-      localStorage.setItem(EXDB_KEY, JSON.stringify(exDb));
-      localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-      document.getElementById('saveState').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-TW', { hour12: false });
-      if (showMsg) showToast('更新成功');
-    }
-
-    function switchToDate(dateStr) {
-      activeDate = dateStr;
-      dayPhotos = { breakfast: '', lunch: '', dinner: '' };
-      if (Object.prototype.hasOwnProperty.call(daysStore, dateStr)) {
-        draftDay = clone(daysStore[dateStr]);
-      } else {
-        draftDay = makeFreshDay(dateStr, 'weekday');
-      }
-      document.getElementById('logDate').value = activeDate;
-      document.getElementById('dayType').value = draftDay.dayType || 'weekday';
-      document.getElementById('exMode').value = draftDay.exercise.mode || 'weekday';
-      document.getElementById('eTime').value = draftDay.exercise.time || '17:00';
-      document.getElementById('eBg').value = draftDay.exercise.bg || '';
-      document.getElementById('eDetail').value = draftDay.exercise.detail || '';
-      document.getElementById('bedTime').value = draftDay.bed.time || '23:00';
-      document.getElementById('bedBg').value = draftDay.bed.bg || '';
-      document.getElementById('bedIns').value = draftDay.bed.ins ?? 5;
-      renderMeals();
-      renderExerciseRows();
-      renderIncidents();
-      updateIsf();
-    }
-
-    function calcRowNutr(row) {
-      if (!row.enabled) return { grams: 0, carb: 0, fiber: 0, net: 0, prot: 0, fat: 0, kcal: 0 };
-      const f = foodsDb[row.food] || { carb: 0, fiber: 0, prot: 0, fat: 0, kcal: 0 };
-      const ratio = (Number(row.grams) || 0) / 100;
-      const carb = f.carb * ratio;
-      const fiber = f.fiber * ratio;
-      return {
-        grams: Number(row.grams) || 0,
-        carb,
-        fiber,
-        net: Math.max(0, carb - fiber),
-        prot: f.prot * ratio,
-        fat: f.fat * ratio,
-        kcal: f.kcal * ratio
+      const DEFAULT_EX_DB = { '跑步': 8.3, '重訓': 5.0, '橢圓機': 6.5, '跳繩': 10.0, '卷腹': 3.8, '休息': 1.0 };
+      const WEEKDAY_EX_ROWS = {
+        1: [{ type: '跑步', met: 8.3, min: 45, km: 0, enabled: true }, { type: '卷腹', met: 3.8, min: 10, km: 0, enabled: true }],
+        2: [{ type: '跳繩', met: 10.0, min: 5, km: 0, enabled: true }, { type: '重訓', met: 5.0, min: 40, km: 0, enabled: true }, { type: '橢圓機', met: 6.5, min: 15, km: 0, enabled: true }],
+        3: [{ type: '跑步', met: 8.3, min: 45, km: 0, enabled: true }, { type: '卷腹', met: 3.8, min: 10, km: 0, enabled: true }],
+        4: [{ type: '休息', met: 1.0, min: 0, km: 0, enabled: true }],
+        5: [{ type: '跳繩', met: 10.0, min: 5, km: 0, enabled: true }, { type: '重訓', met: 5.0, min: 40, km: 0, enabled: true }, { type: '橢圓機', met: 6.5, min: 15, km: 0, enabled: true }],
+        6: [{ type: '跑步', met: 8.3, min: 75, km: 13, enabled: true }],
+        0: [{ type: '橢圓機', met: 6.5, min: 60, km: 0, enabled: true }]
       };
-    }
-
-    function calcExRowKcal(r) {
-      if (!r.enabled) return 0;
-      const spec = exDb[r.type] || { perMin: 5, perKm: 0 };
-      return (Number(r.min) || 0) * (spec.perMin || 0) + (Number(r.km) || 0) * (spec.perKm || 0);
-    }
-
-    function getDaySpentKcal(day) {
-      return (day.exercise.rows || []).reduce((acc, r) => acc + calcExRowKcal(r), 0);
-    }
-
-    function roundDose(v) {
-      if (cfg.round === 'int') return Math.round(v);
-      if (cfg.round === 'half') return Math.round(v * 2) / 2;
-      return Number(v.toFixed(2));
-    }
-
-    function getTdd() {
-      const b = Number(draftDay.meals.breakfast.ins) || 0;
-      const l = Number(draftDay.meals.lunch.ins) || 0;
-      const d = Number(draftDay.meals.dinner.ins) || 0;
-      const bed = Number(draftDay.bed.ins) || 0;
-      return Math.max(1, b + l + d + bed);
-    }
-
-    function updateIsf() {
-      document.getElementById('computedIsfView').value = `${(1800 / getTdd()).toFixed(1)} mg/dL/u (TDD ${getTdd()}u)`;
-      document.getElementById('exKcalBadge').textContent = `消耗 ${getDaySpentKcal(draftDay).toFixed(0)} kcal`;
-    }
-
-    function mealCardHtml(key, title) {
-      const m = draftDay.meals[key];
-      const foodNames = Object.keys(foodsDb);
-      let sum = { grams: 0, carb: 0, fiber: 0, net: 0, prot: 0, fat: 0, kcal: 0 };
-      m.rows.forEach((r) => {
-        const n = calcRowNutr(r);
-        sum.grams += n.grams; sum.carb += n.carb; sum.fiber += n.fiber;
-        sum.net += n.net; sum.prot += n.prot; sum.fat += n.fat; sum.kcal += n.kcal;
-      });
-      const isHoliday = draftDay.dayType === 'holiday';
-      const ci = key === 'breakfast' ? (isHoliday ? cfg.ciHdB : cfg.ciWdB)
-        : key === 'lunch' ? (isHoliday ? cfg.ciHdL : cfg.ciWdL)
-        : (isHoliday ? cfg.ciHdD : cfg.ciWdD);
-      const bg = Number(m.bg) || 0;
-      const corr = bg > 0 ? (bg - cfg.target) / (1800 / getTdd()) : 0;
-      const suggested = roundDose(sum.net / (ci || 7.5) + corr);
-
-      const rowsHtml = m.rows.map((r, i) => {
-        const n = calcRowNutr(r);
-        const opts = foodNames.map((fn) => `<option value="${fn}" ${fn === r.food ? 'selected' : ''}>${fn}</option>`).join('');
-        return `<tr class="${r.enabled ? '' : 'row-off'}">
-          <td><button class="eye-btn" data-m-toggle="${key}:${i}">${r.enabled ? '👁' : '🚫'}</button></td>
-          <td><select data-m-food="${key}:${i}">${opts}</select></td>
-          <td><input type="number" step="1" value="${r.grams}" data-m-grams="${key}:${i}" style="width:74px" /></td>
-          <td>${n.carb.toFixed(1)}</td><td>${n.net.toFixed(1)}</td><td>${n.prot.toFixed(1)}</td><td>${n.fat.toFixed(1)}</td><td>${n.kcal.toFixed(0)}</td>
-          <td><button class="btn danger sm" data-m-del="${key}:${i}">刪</button></td>
-        </tr>`;
-      }).join('');
-
-      return `<div class="card">
-        <div class="card-head"><strong>${title}</strong><span class="badge">本餐 ${sum.kcal.toFixed(0)} kcal</span></div>
-        <div class="grid">
-          <div>
-            <label>模式</label>
-            <select data-m-mode="${key}">
-              <option value="weekday" ${m.mode === 'weekday' ? 'selected' : ''}>平日</option>
-              <option value="holiday" ${m.mode === 'holiday' ? 'selected' : ''}>假日</option>
-              <option value="custom" ${m.mode === 'custom' ? 'selected' : ''}>自訂</option>
-            </select>
-          </div>
-          <div><label>時間</label><input type="time" value="${m.time}" data-m-time="${key}" /></div>
-          <div><label>血糖</label><input type="number" value="${m.bg}" data-m-bg="${key}" /></div>
-          <div class="bolus-row">
-            <div style="flex:1"><label>速效 (u)</label><input type="number" step="0.5" value="${m.ins}" data-m-ins="${key}" /></div>
-            <div class="bolus-hint">建議 ${suggested}u</div>
-          </div>
-        </div>
-        <div style="margin-top:8px;">
-          <label>從相簿選擇照片（每次重新上傳）</label>
-          <input type="file" accept="image/*" data-m-photo="${key}" />
-          <img class="photo-thumb" id="thumb-${key}" src="${dayPhotos[key] || ''}" style="${dayPhotos[key] ? 'display:block' : ''}" alt="" />
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>啟用</th><th>食材</th><th>克數</th><th>碳水</th><th>淨碳水</th><th>蛋白</th><th>脂肪</th><th>熱量</th><th></th></tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>
-        <div class="total-strip">
-          <span>加總</span><span>${m.rows.filter(x=>x.enabled).length} 項</span><span>${sum.grams.toFixed(0)}g</span>
-          <span>${sum.carb.toFixed(1)}</span><span>${sum.net.toFixed(1)}</span><span>${sum.prot.toFixed(1)}</span><span>${sum.fat.toFixed(1)}</span><span>${sum.kcal.toFixed(0)}</span>
-          <button class="btn primary sm" data-m-add="${key}">+</button>
-        </div>
-      </div>`;
-    }
-
-    function renderMeals() {
-      document.getElementById('mealsTopContainer').innerHTML =
-        mealCardHtml('breakfast', '1. 早餐') + mealCardHtml('lunch', '2. 午餐');
-      document.getElementById('mealDinnerContainer').innerHTML =
-        mealCardHtml('dinner', '4. 晚餐');
-      updateIsf();
-    }
-
-    function renderExerciseRows() {
-      const types = Object.keys(exDb);
-      const rows = draftDay.exercise.rows || [];
-      document.getElementById('exRowsBody').innerHTML = rows.map((r, i) => {
-        const opts = types.map((t) => `<option value="${t}" ${t === r.type ? 'selected' : ''}>${t}</option>`).join('');
-        return `<tr class="${r.enabled ? '' : 'row-off'}">
-          <td><button class="eye-btn" data-ex-toggle="${i}">${r.enabled ? '👁' : '🚫'}</button></td>
-          <td><select data-ex-type="${i}">${opts}</select></td>
-          <td><input type="number" min="0" value="${r.min}" data-ex-min="${i}" style="width:74px" /></td>
-          <td><input type="number" min="0" step="0.1" value="${r.km}" data-ex-km="${i}" style="width:74px" /></td>
-          <td>${calcExRowKcal(r).toFixed(0)}</td>
-          <td><button class="btn danger sm" data-ex-del="${i}">刪</button></td>
-        </tr>`;
-      }).join('');
-      updateIsf();
-    }
-
-    function renderIncidents() {
-      const foodNames = Object.keys(foodsDb);
-      const el = document.getElementById('incidentsContainer');
-      el.innerHTML = (draftDay.incidents || []).map((inc, i) => {
-        const isTopup = inc.type === 'topup';
-        const opts = foodNames.map((fn) => `<option value="${fn}" ${fn === inc.food ? 'selected' : ''}>${fn}</option>`).join('');
-        return `<div class="inc-card">
-          <div class="inc-grid">
-            <div><label>時間</label><input type="time" value="${inc.time}" data-inc-t="${i}" /></div>
-            <div><label>血糖</label><input type="number" value="${inc.bg}" data-inc-bg="${i}" /></div>
-            <div>
-              <label>狀況描述</label>
-              <select data-inc-type="${i}">
-                <option value="custom" ${!isTopup ? 'selected' : ''}>自訂</option>
-                <option value="topup" ${isTopup ? 'selected' : ''}>補糖</option>
-              </select>
-            </div>
-            <div><label>${isTopup ? '補糖說明' : '描述'}</label><input type="text" value="${inc.note}" data-inc-note="${i}" /></div>
-            <button class="btn danger sm" data-inc-del="${i}">刪</button>
-          </div>
-          ${isTopup ? `<div class="grid" style="margin-top:8px;">
-            <div><label>補糖食材</label><select data-inc-food="${i}">${opts}</select></div>
-            <div><label>克數 (g)</label><input type="number" value="${inc.grams || 15}" data-inc-g="${i}" /></div>
-          </div>` : ''}
-        </div>`;
-      }).join('');
-    }
-
-    function renderFoodDb() {
-      const rows = Object.entries(foodsDb).map(([name, f]) => `
-        <tr><td>${name}</td><td>${f.cat}</td><td>${f.defaultG}g</td><td>${f.carb}</td><td>${f.fiber}</td><td>${f.prot}</td><td>${f.fat}</td><td>${f.kcal}</td></tr>`
-      ).join('');
-      document.getElementById('foodDbTable').innerHTML =
-        `<thead><tr><th>名稱</th><th>分類</th><th>預設</th><th>碳水</th><th>纖維</th><th>蛋白</th><th>脂肪</th><th>熱量</th></tr></thead><tbody>${rows}</tbody>`;
-    }
-
-    function renderExDb() {
-      const rows = Object.entries(exDb).map(([name, s]) => `
-        <tr><td>${name}</td><td>${s.perMin} kcal/min</td><td>${s.perKm} kcal/km</td></tr>`
-      ).join('');
-      document.getElementById('exDbTable').innerHTML =
-        `<thead><tr><th>運動種類</th><th>每分鐘</th><th>每公里</th></tr></thead><tbody>${rows}</tbody>`;
-    }
-
-    function computeDaySummary(day) {
-      let carb = 0, prot = 0, fat = 0, intakeKcal = 0;
-      ['breakfast', 'lunch', 'dinner'].forEach((k) => {
-        day.meals[k].rows.forEach((r) => {
-          const n = calcRowNutr(r);
-          carb += n.carb; prot += n.prot; fat += n.fat; intakeKcal += n.kcal;
-        });
-      });
-      (day.incidents || []).forEach((inc) => {
-        if (inc.type === 'topup') {
-          const n = calcRowNutr({ food: inc.food, grams: inc.grams || 15, enabled: true });
-          carb += n.carb; prot += n.prot; fat += n.fat; intakeKcal += n.kcal;
+      const DEFAULT_TEMPLATES = {
+        breakfast: {
+          weekday: [
+            { food: '水煮蛋', grams: 110, enabled: true }, { food: '黃仁黑豆', grams: 22, enabled: true },
+            { food: '蘋果', grams: 130, enabled: true }, { food: '紫米飯(1.5米+2.6水)', grams: 110, enabled: true },
+            { food: '高麗菜', grams: 150, enabled: true }
+          ],
+          holiday: [
+            { food: '水煮蛋', grams: 110, enabled: true }, { food: '地瓜57號', grams: 190, enabled: true },
+            { food: '高麗菜', grams: 250, enabled: true }
+          ]
+        },
+        lunch: {
+          weekday: [{ food: '山菠菜', grams: 250, enabled: true }, { food: '紫米飯(1.5米+2.6水)', grams: 215, enabled: true }, { food: '排骨', grams: 100, enabled: true }],
+          holiday: [{ food: '紫米飯(1.5米+2.6水)', grams: 180, enabled: true }, { food: '排骨', grams: 120, enabled: true }]
+        },
+        dinner: {
+          weekday: [{ food: '板豆腐', grams: 225, enabled: true }, { food: '荷葉白菜', grams: 150, enabled: true }, { food: '紫米飯(1.5米+2.6水)', grams: 220, enabled: true }, { food: '高鈣芝麻粉', grams: 15, enabled: true }],
+          holiday: [{ food: '板豆腐', grams: 250, enabled: true }, { food: '紫米飯(1.5米+2.6水)', grams: 200, enabled: true }]
         }
-      });
-      const spentKcal = getDaySpentKcal(day);
-      const sumMacro = carb * 4 + prot * 4 + fat * 9 || 1;
-      return {
-        intakeKcal, spentKcal,
-        carbPct: ((carb * 4) / sumMacro * 100).toFixed(0),
-        protPct: ((prot * 4) / sumMacro * 100).toFixed(0),
-        fatPct: ((fat * 9) / sumMacro * 100).toFixed(0)
       };
-    }
 
-    function renderReport() {
-      const days = Number(document.getElementById('exportRange').value) || 30;
-      const cutoff = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
-      const list = Object.values(daysStore)
-        .filter((d) => d.date >= cutoff)
-        .sort((a, b) => a.date.localeCompare(b.date));
-      if (!list.some((d) => d.date === activeDate) && activeDate >= cutoff) list.push(clone(draftDay));
-
-      // 座標軸血糖波動圖
-      const pts = [];
-      list.forEach((d) => {
-        const push = (t, bg) => { const n = Number(bg); if (t && n > 0) pts.push({ lbl: `${d.date.slice(5)} ${t}`, bg: n }); };
-        push(d.meals.breakfast.time, d.meals.breakfast.bg);
-        push(d.meals.lunch.time, d.meals.lunch.bg);
-        push(d.exercise.time, d.exercise.bg);
-        push(d.meals.dinner.time, d.meals.dinner.bg);
-        push(d.bed.time, d.bed.bg);
-        (d.incidents || []).forEach((inc) => push(inc.time, inc.bg));
-      });
-      const svg = document.getElementById('bgAxisChart');
-      if (!pts.length) {
-        svg.innerHTML = `<text x="60" y="135" fill="#475569" font-size="14">尚無血糖數值可繪製圖表</text>`;
-      } else {
-        const padL = 52, padR = 24, padT = 24, padB = 42, w = 820, h = 260, minY = 40, maxY = 320;
-        const toX = (i) => padL + (pts.length === 1 ? (w - padL - padR) / 2 : (i / (pts.length - 1)) * (w - padL - padR));
-        const toY = (v) => padT + (1 - (Math.min(maxY, Math.max(minY, v)) - minY) / (maxY - minY)) * (h - padT - padB);
-        let g = `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h - padB}" stroke="#334155" stroke-width="1.5"/>
-                 <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#334155" stroke-width="1.5"/>`;
-        [70, 140, 210, 280].forEach((v) => {
-          const y = toY(v);
-          g += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-                <text x="${padL - 8}" y="${y + 4}" fill="#475569" font-size="11" text-anchor="end">${v}</text>`;
-        });
-        const poly = pts.map((p, i) => `${toX(i)},${toY(p.bg)}`).join(' ');
-        const dots = pts.map((p, i) => `<circle cx="${toX(i)}" cy="${toY(p.bg)}" r="4.5" fill="#0f766e"/>
-          <text x="${toX(i)}" y="${toY(p.bg) - 8}" fill="#0f172a" font-size="10" text-anchor="middle">${p.bg}</text>
-          <text x="${toX(i)}" y="${h - padB + 16}" fill="#475569" font-size="10" text-anchor="middle">${p.lbl.slice(6)}</text>`).join('');
-        svg.innerHTML = `${g}<polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="${poly}"/>${dots}`;
+      const clone = (o) => JSON.parse(JSON.stringify(o));
+      function safeParse(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return clone(fallback);
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : clone(fallback);
+        } catch (_) {
+          return clone(fallback);
+        }
       }
 
-      // 時間軸（左邊只有一直豎，右邊依指定欄位輸出）
-      const tl = document.getElementById('timelineContainer');
-      tl.innerHTML = list.map((d) => {
-        const s = computeDaySummary(d);
-        const mealDesc = (k, label) => {
-          const m = d.meals[k];
-          const foodsTxt = m.rows.filter((r) => r.enabled).map((r) => `${r.food} ${r.grams}g`).join('、');
-          const kcal = m.rows.reduce((a, r) => a + calcRowNutr(r).kcal, 0);
-          return {
-            t: m.time, cls: 'meal',
-            html: `<div><strong>${m.time} ${label}</strong></div>
-                   ${m.bg ? `<div>血糖:${m.bg}</div>` : ''}
-                   <div>速效/長效:${m.ins}u</div>
-                   <div>熱量:+${kcal.toFixed(0)}kcal</div>
-                   <div>描述:</div>
-                   <div>三餐食物:${foodsTxt || '無'}</div>
-                   ${d.date === activeDate && dayPhotos[k] ? `<img class="tl-img" src="${dayPhotos[k]}" alt=""/>` : ''}`
-          };
+      let foodsDb = safeParse(DB_KEY, EXCEL_FOODS);
+      if (!Object.keys(foodsDb).length) foodsDb = clone(EXCEL_FOODS);
+      let exDb = safeParse(EXDB_KEY, DEFAULT_EX_DB);
+      if (!Object.keys(exDb).length) exDb = clone(DEFAULT_EX_DB);
+      let mealTemplates = safeParse(TEMPLATES_KEY, DEFAULT_TEMPLATES);
+      let daysStore = safeParse(DAYS_KEY, {});
+      let cfg = Object.assign({
+        weight: 43.0, age: 17.5, height: 150, sex: 'female', act: 1.55,
+        target: 110, round: 'int',
+        ciWdB: 7.4, ciWdL: 7.1, ciWdD: 7.6,
+        ciHdB: 8.0, ciHdL: 8.0, ciHdD: 8.5
+      }, safeParse(CFG_KEY, {}));
+
+      let editingFoodName = null;
+      let editingExName = null;
+      const nowLocal = new Date();
+      let activeDate = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, '0')}-${String(nowLocal.getDate()).padStart(2, '0')}`;
+      let dayPhotos = { breakfast: '', lunch: '', dinner: '' };
+      let draftDay = null;
+
+      function isHolidayDate(d) {
+        const wd = new Date(d + 'T00:00:00').getDay();
+        return wd === 0 || wd === 6;
+      }
+      function makeFreshDay(dateStr) {
+        const wd = new Date(dateStr + 'T00:00:00').getDay();
+        const tpl = isHolidayDate(dateStr) ? 'holiday' : 'weekday';
+        return {
+          date: dateStr,
+          meals: {
+            breakfast: { time: '07:20', bg: '', ins: 12, rows: clone(mealTemplates.breakfast?.[tpl] || DEFAULT_TEMPLATES.breakfast[tpl]) },
+            lunch: { time: '12:10', bg: '', ins: 9, rows: clone(mealTemplates.lunch?.[tpl] || DEFAULT_TEMPLATES.lunch[tpl]) },
+            dinner: { time: '19:30', bg: '', ins: 9, rows: clone(mealTemplates.dinner?.[tpl] || DEFAULT_TEMPLATES.dinner[tpl]) }
+          },
+          exercise: {
+            time: '17:00', bg: '', distNote: wd === 6 ? '頭前溪河岸13km' : '', detail: '',
+            rows: clone(WEEKDAY_EX_ROWS[wd] || [{ type: '休息', met: 1.0, min: 0, km: 0, enabled: true }])
+          },
+          bed: { time: '23:00', bg: '', ins: 5 },
+          incidents: []
         };
-        const exList = (d.exercise.rows || []).filter((r) => r.enabled).map((r) => `${r.type} ${r.min ? r.min + 'min' : ''} ${r.km ? r.km + 'km' : ''}`.trim());
-        const exKcal = getDaySpentKcal(d);
-        const events = [
-          mealDesc('breakfast', '早餐'),
-          mealDesc('lunch', '午餐'),
-          {
-            t: d.exercise.time, cls: 'exercise',
-            html: `<div><strong>${d.exercise.time} 運動</strong></div>
-                   ${d.exercise.bg ? `<div>血糖:${d.exercise.bg}</div>` : ''}
-                   <div>熱量:-${exKcal.toFixed(0)}kcal</div>
-                   <div>描述:</div>
-                   <div>運動:${[...exList, d.exercise.detail].filter(Boolean).join(' / ') || '休息'}</div>`
-          },
-          mealDesc('dinner', '晚餐'),
-          {
-            t: d.bed.time, cls: 'bed',
-            html: `<div><strong>${d.bed.time} 睡前</strong></div>
-                   ${d.bed.bg ? `<div>血糖:${d.bed.bg}</div>` : ''}
-                   <div>速效/長效:${d.bed.ins}u</div>`
-          },
-          ...(d.incidents || []).map((inc) => ({
-            t: inc.time, cls: 'incident',
-            html: `<div><strong>${inc.time} 臨時狀況</strong></div>
-                   ${inc.bg ? `<div>血糖:${inc.bg}</div>` : ''}
-                   <div>描述:</div>
-                   <div>臨時狀況:${inc.type === 'topup' ? `補糖 ${inc.food} ${inc.grams}g ${inc.note || ''}` : (inc.note || '')}</div>`
-          }))
-        ].filter((e) => e.t).sort((a, b) => a.t.localeCompare(b.t));
+      }
+      function normalizeDay(raw, dateStr) {
+        const base = makeFreshDay(dateStr);
+        if (!raw || typeof raw !== 'object') return base;
+        ['breakfast', 'lunch', 'dinner'].forEach((k) => {
+          const m = raw.meals?.[k];
+          if (m) {
+            base.meals[k].time = m.time || base.meals[k].time;
+            base.meals[k].bg = m.bg ?? '';
+            base.meals[k].ins = Number(m.ins) || 0;
+            if (Array.isArray(m.rows) && m.rows.length) base.meals[k].rows = clone(m.rows);
+          }
+        });
+        if (raw.exercise) {
+          base.exercise.time = raw.exercise.time || '17:00';
+          base.exercise.bg = raw.exercise.bg ?? '';
+          base.exercise.distNote = raw.exercise.distNote || '';
+          base.exercise.detail = raw.exercise.detail || '';
+          if (Array.isArray(raw.exercise.rows) && raw.exercise.rows.length) base.exercise.rows = clone(raw.exercise.rows);
+        }
+        if (raw.bed) {
+          base.bed.time = raw.bed.time || '23:00';
+          base.bed.bg = raw.bed.bg ?? '';
+          base.bed.ins = Number(raw.bed.ins) || 0;
+        }
+        if (Array.isArray(raw.incidents)) base.incidents = clone(raw.incidents);
+        return base;
+      }
 
-        const md = d.date.slice(5).replace('-', '/');
-        return `<div class="tl-day">
-          <div class="tl-day-head">${md}</div>
-          <div class="tl-day-meta">總攝取 ${s.intakeKcal.toFixed(0)} kcal ｜ 總消耗 ${s.spentKcal.toFixed(0)} kcal ｜ 碳水 ${s.carbPct}% · 蛋白 ${s.protPct}% · 脂肪 ${s.fatPct}%</div>
-          ${events.map((e) => `<div class="tl-event ${e.cls}">${e.html}</div>`).join('')}
+      function syncFoodDatalist() {
+        document.getElementById('foodSearchList').innerHTML =
+          Object.keys(foodsDb).map((fn) => `<option value="${fn}"></option>`).join('');
+      }
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        clearTimeout(showToast._tm);
+        showToast._tm = setTimeout(() => t.classList.remove('show'), 1800);
+      }
+      function calcBmr() {
+        const w = Number(cfg.weight) || 43, h = Number(cfg.height) || 150, a = Number(cfg.age) || 17.5;
+        const base = 10 * w + 6.25 * h - 5 * a;
+        return cfg.sex === 'male' ? base + 5 : base - 161;
+      }
+      function getTdee() { return calcBmr() * (Number(cfg.act) || 1.55); }
+      function getTdd() {
+        return Math.max(1, (Number(draftDay.meals.breakfast.ins) || 0) + (Number(draftDay.meals.lunch.ins) || 0) + (Number(draftDay.meals.dinner.ins) || 0) + (Number(draftDay.bed.ins) || 0));
+      }
+      function calcRowNutr(row) {
+        if (!row.enabled) return { grams: 0, carb: 0, fiber: 0, net: 0, prot: 0, fat: 0, kcal: 0 };
+        const f = foodsDb[row.food] || { carb: 0, fiber: 0, prot: 0, fat: 0, kcal: 0 };
+        const r = (Number(row.grams) || 0) / 100;
+        const carb = f.carb * r, fiber = f.fiber * r;
+        return { grams: Number(row.grams) || 0, carb, fiber, net: Math.max(0, carb - fiber), prot: f.prot * r, fat: f.fat * r, kcal: f.kcal * r };
+      }
+      function calcExRowKcal(r) {
+        if (!r.enabled) return 0;
+        return (Number(r.met) || 0) * (Number(cfg.weight) || 43) * ((Number(r.min) || 0) / 60);
+      }
+      function getDayExerciseTotals(day) {
+        let min = 0, kcal = 0;
+        (day.exercise.rows || []).forEach((r) => { if (r.enabled) { min += Number(r.min) || 0; kcal += calcExRowKcal(r); } });
+        return { min, kcal };
+      }
+      function roundDose(v) {
+        if (cfg.round === 'int') return Math.round(v);
+        if (cfg.round === 'half') return Math.round(v * 2) / 2;
+        return Number(v.toFixed(2));
+      }
+      function flushSave(showMsg = false) {
+        if (!draftDay) return;
+        draftDay.exercise.time = document.getElementById('eTime').value;
+        draftDay.exercise.bg = document.getElementById('eBg').value;
+        draftDay.exercise.distNote = document.getElementById('eDistNote').value;
+        draftDay.exercise.detail = document.getElementById('eDetail').value;
+        draftDay.bed.time = document.getElementById('bedTime').value;
+        draftDay.bed.bg = document.getElementById('bedBg').value;
+        draftDay.bed.ins = Number(document.getElementById('bedIns').value) || 0;
+
+        daysStore[activeDate] = clone(draftDay);
+        try {
+          localStorage.setItem(DAYS_KEY, JSON.stringify(daysStore));
+          localStorage.setItem(TEMPLATES_KEY, JSON.stringify(mealTemplates));
+          localStorage.setItem(DB_KEY, JSON.stringify(foodsDb));
+          localStorage.setItem(EXDB_KEY, JSON.stringify(exDb));
+          localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+        } catch (_) {}
+        document.getElementById('saveState').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-TW', { hour12: false });
+        if (showMsg) showToast('更新成功');
+      }
+      function updateMetrics() {
+        const bmr = calcBmr(), tdee = getTdee(), isf = 1800 / getTdd();
+        const exTot = getDayExerciseTotals(draftDay);
+        document.getElementById('computedIsfView').value = `${isf.toFixed(1)} (TDD ${getTdd()}u)`;
+        document.getElementById('computedTdeeView').value = `${tdee.toFixed(0)} kcal`;
+        document.getElementById('exSummaryBadge').textContent = `${exTot.min.toFixed(0)}分 · ${exTot.kcal.toFixed(0)}kcal`;
+        document.getElementById('bmrVal').textContent = `${bmr.toFixed(0)} kcal`;
+        document.getElementById('tdeeVal').textContent = `${tdee.toFixed(0)} kcal`;
+        document.getElementById('isfVal').textContent = `${isf.toFixed(1)} mg/dL/u`;
+      }
+
+      function mealCardHtml(key, icon, label) {
+        const m = draftDay.meals[key];
+        let sum = { grams: 0, carb: 0, net: 0, prot: 0, fat: 0, kcal: 0 };
+        m.rows.forEach((r) => { const n = calcRowNutr(r); sum.grams += n.grams; sum.carb += n.carb; sum.net += n.net; sum.prot += n.prot; sum.fat += n.fat; sum.kcal += n.kcal; });
+        const isHoliday = isHolidayDate(activeDate);
+        const ci = key === 'breakfast' ? (isHoliday ? cfg.ciHdB : cfg.ciWdB) : key === 'lunch' ? (isHoliday ? cfg.ciHdL : cfg.ciWdL) : (isHoliday ? cfg.ciHdD : cfg.ciWdD);
+        const bg = Number(m.bg) || 0;
+        const corr = bg > 0 ? (bg - cfg.target) / (1800 / getTdd()) : 0;
+        const suggested = roundDose(sum.net / (ci || 7.5) + corr);
+
+        const rowsHtml = m.rows.map((r, i) => {
+          const n = calcRowNutr(r);
+          return `<tr class="${r.enabled ? '' : 'row-off'}">
+            <td><button type="button" class="eye-btn" data-m-toggle="${key}:${i}">${r.enabled ? '👁' : '🚫'}</button></td>
+            <td><input type="text" list="foodSearchList" value="${String(r.food || '').replace(/"/g, '&quot;')}" placeholder="搜尋食材" data-m-food="${key}:${i}" /></td>
+            <td><input type="number" step="1" value="${r.grams}" data-m-grams="${key}:${i}" /></td>
+            <td>${n.carb.toFixed(1)}</td><td>${n.net.toFixed(1)}</td><td>${n.prot.toFixed(1)}</td><td>${n.fat.toFixed(1)}</td><td>${n.kcal.toFixed(0)}</td>
+            <td><button type="button" class="btn danger sm" data-m-del="${key}:${i}">刪</button></td>
+          </tr>`;
+        }).join('');
+
+        return `<div class="card">
+          <div class="card-head"><strong>${icon} ${label}</strong><span class="badge">${sum.kcal.toFixed(0)} kcal</span></div>
+          <div class="grid">
+            <div><label>⏰ 時間</label><input type="time" value="${m.time}" data-m-time="${key}" /></div>
+            <div><label>🩸 血糖</label><input type="number" value="${m.bg}" data-m-bg="${key}" /></div>
+            <div class="bolus-row">
+              <div style="flex:1"><label>💉 速效(u)</label><input type="number" step="0.5" value="${m.ins}" data-m-ins="${key}" /></div>
+              <div class="bolus-hint">建議 ${suggested}u</div>
+            </div>
+          </div>
+          <div style="margin-top:6px;">
+            <label>🖼️ 照片（每次重新上傳）</label>
+            <input type="file" accept="image/*" data-m-photo="${key}" />
+            <img class="photo-thumb" id="thumb-${key}" src="${dayPhotos[key] || ''}" style="${dayPhotos[key] ? 'display:block' : ''}" alt="" />
+          </div>
+          <div class="tbl-wrap">
+            <table class="meal-tbl">
+              <colgroup>
+                <col style="width:44px"><col style="width:165px"><col style="width:68px">
+                <col style="width:58px"><col style="width:64px"><col style="width:58px">
+                <col style="width:58px"><col style="width:68px"><col style="width:46px">
+              </colgroup>
+              <thead><tr><th>啟用</th><th>食材(可搜尋)</th><th>g</th><th>碳水</th><th>淨碳</th><th>蛋白</th><th>脂</th><th>kcal</th><th>刪</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+              <tfoot>
+                <tr class="meal-total-row">
+                  <td>合計</td><td>${m.rows.filter(x=>x.enabled).length}項</td><td>${sum.grams.toFixed(0)}g</td>
+                  <td>${sum.carb.toFixed(1)}</td><td>${sum.net.toFixed(1)}</td><td>${sum.prot.toFixed(1)}</td>
+                  <td>${sum.fat.toFixed(1)}</td><td>${sum.kcal.toFixed(0)}</td>
+                  <td><button type="button" class="btn primary sm" data-m-add="${key}">＋</button></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
         </div>`;
-      }).join('');
-    }
+      }
 
-    // 導覽切換
-    document.querySelectorAll('.nav button').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      function renderMeals() {
+        syncFoodDatalist();
+        document.getElementById('mealsTopContainer').innerHTML =
+          mealCardHtml('breakfast', '🥐', '早餐') + mealCardHtml('lunch', '🍱', '午餐');
+        document.getElementById('mealDinnerContainer').innerHTML =
+          mealCardHtml('dinner', '🍲', '晚餐');
+        updateMetrics();
+      }
+
+      function renderExerciseRows() {
+        const types = Object.keys(exDb);
+        const rows = draftDay.exercise.rows || [];
+        let totMin = 0, totKcal = 0;
+        document.getElementById('exRowsBody').innerHTML = rows.map((r, i) => {
+          const kcal = calcExRowKcal(r);
+          if (r.enabled) { totMin += Number(r.min) || 0; totKcal += kcal; }
+          const opts = types.map((t) => `<option value="${t}" ${t === r.type ? 'selected' : ''}>${t}</option>`).join('');
+          return `<tr class="${r.enabled ? '' : 'row-off'}">
+            <td><button type="button" class="eye-btn" data-ex-toggle="${i}">${r.enabled ? '👁' : '🚫'}</button></td>
+            <td><select data-ex-type="${i}">${opts}</select></td>
+            <td><input type="number" step="0.1" value="${r.met}" data-ex-met="${i}" /></td>
+            <td><input type="number" min="0" value="${r.min}" data-ex-min="${i}" /></td>
+            <td><input type="number" min="0" step="0.1" value="${r.km}" data-ex-km="${i}" /></td>
+            <td>${kcal.toFixed(0)}</td>
+            <td><button type="button" class="btn danger sm" data-ex-del="${i}">刪</button></td>
+          </tr>`;
+        }).join('');
+        document.getElementById('exRowsFoot').innerHTML = `<tr class="meal-total-row">
+          <td>合計</td><td>${rows.filter(x=>x.enabled).length}項</td><td>—</td>
+          <td>${totMin.toFixed(0)}分</td><td>—</td><td>${totKcal.toFixed(0)}</td><td></td>
+        </tr>`;
+        updateMetrics();
+      }
+
+      function renderIncidents() {
+        const foodNames = Object.keys(foodsDb);
+        document.getElementById('incidentsContainer').innerHTML = (draftDay.incidents || []).map((inc, i) => {
+          const isTopup = inc.type === 'topup';
+          const opts = foodNames.map((fn) => `<option value="${fn}" ${fn === inc.food ? 'selected' : ''}>${fn}</option>`).join('');
+          return `<div class="inc-card">
+            <div class="inc-grid">
+              <div><label>⏰ 時間</label><input type="time" value="${inc.time}" data-inc-t="${i}" /></div>
+              <div><label>🩸 血糖</label><input type="number" value="${inc.bg}" data-inc-bg="${i}" /></div>
+              <div>
+                <label>📌 類型</label>
+                <select data-inc-type="${i}">
+                  <option value="custom" ${!isTopup ? 'selected' : ''}>自訂/量血糖</option>
+                  <option value="topup" ${isTopup ? 'selected' : ''}>補糖</option>
+                </select>
+              </div>
+              <div><label>📝 備註</label><input type="text" value="${String(inc.note || '').replace(/"/g, '&quot;')}" data-inc-note="${i}" /></div>
+              <button type="button" class="btn danger sm" data-inc-del="${i}">刪</button>
+            </div>
+            ${isTopup ? `<div class="grid" style="margin-top:6px;">
+              <div><label>🍌 補糖食材</label><select data-inc-food="${i}">${opts}</select></div>
+              <div><label>⚖️ 克數(g)</label><input type="number" value="${inc.grams || 100}" data-inc-g="${i}" /></div>
+            </div>` : ''}
+          </div>`;
+        }).join('');
+      }
+
+      function renderFoodDb() {
+        const rows = Object.entries(foodsDb).map(([name, f]) => `
+          <tr>
+            <td>${name}</td><td>${f.cat}</td><td>${f.defaultG}g</td><td>${f.carb}</td><td>${f.fiber}</td><td>${f.prot}</td><td>${f.fat}</td><td>${f.kcal}</td>
+            <td>
+              <button type="button" class="btn sm" data-food-edit="${encodeURIComponent(name)}">改</button>
+              <button type="button" class="btn danger sm" data-food-del="${encodeURIComponent(name)}">刪</button>
+            </td>
+          </tr>`
+        ).join('');
+        document.getElementById('foodDbTable').innerHTML =
+          `<thead><tr><th>名稱</th><th>分類</th><th>預設</th><th>碳水</th><th>纖維</th><th>蛋白</th><th>脂</th><th>kcal</th><th>操作</th></tr></thead><tbody>${rows}</tbody>`;
+      }
+
+      function renderExDb() {
+        const rows = Object.entries(exDb).map(([name, met]) => `
+          <tr>
+            <td>${name}</td><td>${met}</td>
+            <td>
+              <button type="button" class="btn sm" data-exdb-edit="${encodeURIComponent(name)}">改</button>
+              <button type="button" class="btn danger sm" data-exdb-del="${encodeURIComponent(name)}">刪</button>
+            </td>
+          </tr>`
+        ).join('');
+        document.getElementById('exDbTable').innerHTML = `<thead><tr><th>項目</th><th>MET</th><th>操作</th></tr></thead><tbody>${rows}</tbody>`;
+      }
+
+      function computeDaySummary(day) {
+        let carb = 0, prot = 0, fat = 0, intakeKcal = 0;
+        ['breakfast', 'lunch', 'dinner'].forEach((k) => {
+          (day.meals[k]?.rows || []).forEach((r) => { const n = calcRowNutr(r); carb += n.carb; prot += n.prot; fat += n.fat; intakeKcal += n.kcal; });
+        });
+        (day.incidents || []).forEach((inc) => {
+          if (inc.type === 'topup') {
+            const n = calcRowNutr({ food: inc.food, grams: inc.grams || 100, enabled: true });
+            carb += n.carb; prot += n.prot; fat += n.fat; intakeKcal += n.kcal;
+          }
+        });
+        const exKcal = getDayExerciseTotals(day).kcal;
+        const tdee = getTdee();
+        const netDelta = intakeKcal - exKcal - tdee;
+        const sumMacro = carb * 4 + prot * 4 + fat * 9 || 1;
+        return {
+          intakeKcal, exKcal, tdee, netDelta,
+          carbPct: ((carb * 4) / sumMacro * 100).toFixed(0),
+          protPct: ((prot * 4) / sumMacro * 100).toFixed(0),
+          fatPct: ((fat * 9) / sumMacro * 100).toFixed(0)
+        };
+      }
+
+      function getRangeDates(days) {
+        const end = activeDate;
+        const start = new Date(new Date(end + 'T00:00:00').getTime() - (days - 1) * 86400000).toISOString().slice(0, 10);
+        return { start, end };
+      }
+
+      function bgBadgeHtml(bg) {
+        const v = Number(bg);
+        if (!v) return '';
+        if (v < 70) return `<span class="bg-flag-low">血糖:${v} mg/dL</span>`;
+        if (v > 180) return `<span class="bg-flag-high">血糖:${v} mg/dL</span>`;
+        return `<span>血糖:${v} mg/dL</span>`;
+      }
+
+      function renderReport() {
+        const days = Number(document.getElementById('exportRange').value) || 7;
+        const { start, end } = getRangeDates(days);
+        document.getElementById('exportRangeLabel').textContent = `區間：${start} ~ ${end}（${days}日）`;
+
+        const list = Object.values(daysStore)
+          .filter((d) => d.date >= start && d.date <= end)
+          .sort((a, b) => a.date.localeCompare(b.date));
+        if (!list.some((d) => d.date === activeDate) && activeDate >= start && activeDate <= end) list.push(clone(draftDay));
+
+        const pts = [];
+        list.forEach((d) => {
+          const push = (t, bg) => {
+            const n = Number(bg);
+            if (t && n > 0) {
+              const [hh, mm] = t.split(':').map(Number);
+              pts.push({ date: d.date, lbl: `${d.date.slice(5)} ${t}`, mins: (hh || 0) * 60 + (mm || 0), bg: n });
+            }
+          };
+          push(d.meals.breakfast.time, d.meals.breakfast.bg);
+          push(d.meals.lunch.time, d.meals.lunch.bg);
+          push(d.exercise.time, d.exercise.bg);
+          push(d.meals.dinner.time, d.meals.dinner.bg);
+          push(d.bed.time, d.bed.bg);
+          (d.incidents || []).forEach((inc) => push(inc.time, inc.bg));
+        });
+
+        const totalBg = pts.length;
+        const inRange = pts.filter((p) => p.bg >= 70 && p.bg <= 180).length;
+        const highCnt = pts.filter((p) => p.bg > 180).length;
+        const lowCnt = pts.filter((p) => p.bg < 70).length;
+        const avgBg = totalBg ? (pts.reduce((a, b) => a + b.bg, 0) / totalBg).toFixed(0) : '-';
+        const pct = (n) => (totalBg ? ((n / totalBg) * 100).toFixed(0) : 0);
+        document.getElementById('tirBar').innerHTML = `
+          <span class="tir-chip tir-in">TIR 70–180: ${pct(inRange)}%</span>
+          <span class="tir-chip tir-high">&gt;180: ${pct(highCnt)}%</span>
+          <span class="tir-chip tir-low">&lt;70: ${pct(lowCnt)}%</span>
+          <span class="tir-chip tir-avg">平均: ${avgBg} mg/dL (n=${totalBg})</span>`;
+
+        const isAgp = days > 7;
+        document.getElementById('chartTitle').textContent = isAgp ? '📉 AGP 動態血糖圖譜（CGM 區間）' : '📉 血糖波動趨勢圖（CGM 區間）';
+        document.getElementById('chartModeBadge').textContent = isAgp ? 'AGP + TIR' : '趨勢 + TIR';
+
+        const svg = document.getElementById('bgAxisChart');
+        const padL = 56, padR = 20, padT = 22, padB = 46, w = 820, h = 290, minY = 40, maxY = 300;
+        const yOf = (v) => padT + (1 - (Math.min(maxY, Math.max(minY, v)) - minY) / (maxY - minY)) * (h - padT - padB);
+        const plotW = w - padL - padR;
+
+        const bands = `
+          <rect x="${padL}" y="${yOf(maxY)}" width="${plotW}" height="${yOf(180) - yOf(maxY)}" fill="#ffedd5" opacity="0.7"/>
+          <rect x="${padL}" y="${yOf(180)}" width="${plotW}" height="${yOf(70) - yOf(180)}" fill="#dcfce7" opacity="0.7"/>
+          <rect x="${padL}" y="${yOf(70)}" width="${plotW}" height="${yOf(minY) - yOf(70)}" fill="#fee2e2" opacity="0.75"/>`;
+        const axes = `
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h - padB}" stroke="#334155" stroke-width="1.5"/>
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#334155" stroke-width="1.5"/>
+          <text x="14" y="${(padT + h - padB) / 2}" fill="#0f172a" font-size="12" font-weight="700" transform="rotate(-90 14 ${(padT + h - padB) / 2})" text-anchor="middle">血糖 (mg/dL)</text>
+          <text x="${padL + plotW / 2}" y="${h - 8}" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">${isAgp ? '一日時間' : '日期'}</text>`;
+        const yTicks = [70, 140, 180, 240].map((v) => {
+          const y = yOf(v);
+          return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#94a3b8" stroke-dasharray="3 3" opacity="0.6"/>
+                  <text x="${padL - 6}" y="${y + 4}" fill="#334155" font-size="11" text-anchor="end">${v}</text>`;
+        }).join('');
+
+        if (!pts.length) {
+          svg.innerHTML = bands + axes + yTicks + `<text x="${padL + 20}" y="150" fill="#475569" font-size="13">此區間尚無血糖紀錄</text>`;
+        } else if (!isAgp) {
+          const xOf = (i) => padL + (pts.length === 1 ? plotW / 2 : (i / (pts.length - 1)) * plotW);
+          const avgLine = `<line x1="${padL}" y1="${yOf(Number(avgBg))}" x2="${w - padR}" y2="${yOf(Number(avgBg))}" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+          const poly = pts.map((p, i) => `${xOf(i)},${yOf(p.bg)}`).join(' ');
+          const dots = pts.map((p, i) => {
+            const col = p.bg < 70 ? '#b91c1c' : p.bg > 180 ? '#c2410c' : '#15803d';
+            return `<circle cx="${xOf(i)}" cy="${yOf(p.bg)}" r="4" fill="${col}"/>
+              <text x="${xOf(i)}" y="${yOf(p.bg) - 7}" fill="#0f172a" font-size="10" text-anchor="middle">${p.bg}</text>
+              <text x="${xOf(i)}" y="${h - padB + 15}" fill="#334155" font-size="9.5" text-anchor="middle">${p.date.slice(5)}</text>`;
+          }).join('');
+          svg.innerHTML = bands + axes + yTicks + avgLine + `<polyline fill="none" stroke="#0f766e" stroke-width="2.2" points="${poly}"/>` + dots;
+        } else {
+          const bins = Array.from({ length: 12 }, (_, b) => pts.filter((p) => Math.floor(p.mins / 120) === b).map((p) => p.bg).sort((a, b) => a - b));
+          const xOf = (b) => padL + (b / 11) * plotW;
+          const pctArr = (arr, q) => !arr.length ? null : arr[Math.min(arr.length - 1, Math.floor((arr.length - 1) * q))];
+          const p50 = bins.map((arr, b) => ({ b, v: pctArr(arr, 0.5) })).filter((x) => x.v !== null);
+          const avgLine = `<line x1="${padL}" y1="${yOf(Number(avgBg))}" x2="${w - padR}" y2="${yOf(Number(avgBg))}" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+          const medPoly = p50.map((x) => `${xOf(x.b)},${yOf(x.v)}`).join(' ');
+          const xLbl = bins.map((_, b) => `<text x="${xOf(b)}" y="${h - padB + 15}" fill="#334155" font-size="10" text-anchor="middle">${String(b * 2).padStart(2, '0')}:00</text>`).join('');
+          const dots = pts.map((p) => {
+            const x = padL + (p.mins / 1440) * plotW;
+            const col = p.bg < 70 ? '#b91c1c' : p.bg > 180 ? '#c2410c' : '#15803d';
+            return `<circle cx="${x}" cy="${yOf(p.bg)}" r="3.2" fill="${col}" opacity="0.8"/>`;
+          }).join('');
+          svg.innerHTML = bands + axes + yTicks + avgLine + xLbl + dots + `<polyline fill="none" stroke="#0f766e" stroke-width="2.6" points="${medPoly}"/>`;
+        }
+
+        const tl = document.getElementById('timelineContainer');
+        tl.innerHTML = list.map((d) => {
+          const s = computeDaySummary(d);
+          const sign = s.netDelta >= 0 ? '+' : '';
+          const mealDesc = (k, icon, label) => {
+            const m = d.meals[k];
+            const foodsTxt = m.rows.filter((r) => r.enabled).map((r) => `${r.food}${r.grams}g`).join('、');
+            const kcal = m.rows.reduce((a, r) => a + calcRowNutr(r).kcal, 0);
+            return {
+              t: m.time, cls: 'meal',
+              html: `<div><strong>${m.time} ${icon} ${label}</strong></div>
+                     ${m.bg ? `<div>${bgBadgeHtml(m.bg)}</div>` : ''}
+                     <div>速效:${m.ins}u</div>
+                     <div>熱量:+${kcal.toFixed(0)}kcal</div>
+                     <div>備註:${foodsTxt || '無'}</div>
+                     ${d.date === activeDate && dayPhotos[k] ? `<img class="tl-img" src="${dayPhotos[k]}" alt=""/>` : ''}`
+            };
+          };
+          const exTot = getDayExerciseTotals(d);
+          const exTxt = (d.exercise.rows || []).filter((r) => r.enabled).map((r) => `${r.type}${r.min}分${r.km ? `(${r.km}km)` : ''}`).join('、');
+          const events = [
+            mealDesc('breakfast', '🥐', '早餐'),
+            mealDesc('lunch', '🍱', '午餐'),
+            {
+              t: d.exercise.time, cls: 'exercise',
+              html: `<div><strong>${d.exercise.time} 🏃 運動</strong></div>
+                     ${d.exercise.bg ? `<div>${bgBadgeHtml(d.exercise.bg)}</div>` : ''}
+                     <div>熱量:-${exTot.kcal.toFixed(0)}kcal</div>
+                     <div>備註:${[exTxt, d.exercise.distNote, d.exercise.detail].filter(Boolean).join(' / ') || '休息'}</div>`
+            },
+            mealDesc('dinner', '🍲', '晚餐'),
+            {
+              t: d.bed.time, cls: 'bed',
+              html: `<div><strong>${d.bed.time} 🌙 睡前</strong></div>
+                     ${d.bed.bg ? `<div>${bgBadgeHtml(d.bed.bg)}</div>` : ''}
+                     <div>長效:${d.bed.ins}u</div>`
+            },
+            ...(d.incidents || []).map((inc) => {
+              const hasTopup = inc.type === 'topup';
+              const noteTxt = hasTopup ? `補糖(${inc.food}${inc.grams || 100}g)${inc.note ? ' ' + inc.note : ''}` : (inc.note || '');
+              return {
+                t: inc.time, cls: 'incident',
+                html: `<div><strong>${inc.time} ⚠️</strong></div>
+                       ${inc.bg ? `<div>${bgBadgeHtml(inc.bg)}</div>` : ''}
+                       ${noteTxt ? `<div>備註:<em>${noteTxt}</em></div>` : ''}`
+              };
+            })
+          ].filter((e) => e.t).sort((a, b) => a.t.localeCompare(b.t));
+
+          return `<div class="tl-day">
+            <div class="tl-day-head"><span>📅 ${d.date}</span></div>
+            <div class="tl-line">攝取 ${s.intakeKcal.toFixed(0)} kcal ｜ 運動消耗 ${s.exKcal.toFixed(0)} kcal ｜ TDEE ${s.tdee.toFixed(0)} kcal ｜ 總計 ${sign}${s.netDelta.toFixed(0)} kcal</div>
+            <div class="tl-sub">碳水 ${s.carbPct}% · 蛋白 ${s.protPct}% · 脂肪 ${s.fatPct}%</div>
+            ${events.map((e) => `<div class="tl-event ${e.cls}">${e.html}</div>`).join('')}
+          </div>`;
+        }).join('');
+      }
+
+      function formatDownloadStamp(rangeStr) {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const ts = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
+        const { start, end } = getRangeDates(Number(rangeStr) || 7);
+        return `${ts}(${start}_${end})`;
+      }
+
+      function parseCsvLine(line) {
+        const res = []; let cur = ''; let q = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+          else if (ch === ',' && !q) { res.push(cur); cur = ''; }
+          else cur += ch;
+        }
+        res.push(cur);
+        return res;
+      }
+
+      function switchToDate(dateStr) {
+        activeDate = dateStr || activeDate;
+        dayPhotos = { breakfast: '', lunch: '', dinner: '' };
+        draftDay = Object.prototype.hasOwnProperty.call(daysStore, activeDate)
+          ? normalizeDay(daysStore[activeDate], activeDate)
+          : makeFreshDay(activeDate);
+        document.getElementById('logDate').value = activeDate;
+        document.getElementById('eTime').value = draftDay.exercise.time || '17:00';
+        document.getElementById('eBg').value = draftDay.exercise.bg || '';
+        document.getElementById('eDistNote').value = draftDay.exercise.distNote || '';
+        document.getElementById('eDetail').value = draftDay.exercise.detail || '';
+        document.getElementById('bedTime').value = draftDay.bed.time || '23:00';
+        document.getElementById('bedBg').value = draftDay.bed.bg || '';
+        document.getElementById('bedIns').value = draftDay.bed.ins ?? 5;
+        renderMeals(); renderExerciseRows(); renderIncidents(); updateMetrics();
+      }
+
+      // 導覽切換（使用 closest 確保點到任何子元素都有效）
+      document.getElementById('mainNav').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-tab]');
+        if (!btn) return;
         flushSave(false);
-        document.querySelectorAll('.nav button').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('#mainNav button').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const tab = btn.dataset.tab;
-        ['log', 'foods', 'exdb', 'export'].forEach((id) => {
+        ['log', 'foods', 'exdb', 'export', 'settings'].forEach((id) => {
           document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
         });
         if (tab === 'foods') renderFoodDb();
         if (tab === 'exdb') renderExDb();
         if (tab === 'export') renderReport();
+        if (tab === 'settings') updateMetrics();
       });
-    });
 
-    document.addEventListener('change', (e) => {
-      const t = e.target;
-      if (t.id === 'logDate') {
-        flushSave(false);
-        switchToDate(t.value);
-        return;
-      }
-      if (t.id === 'dayType') {
-        draftDay.dayType = t.value;
-        const tplKey = t.value === 'holiday' ? 'holiday' : 'weekday';
-        ['breakfast', 'lunch', 'dinner'].forEach((k) => {
-          draftDay.meals[k].mode = tplKey;
-          draftDay.meals[k].rows = clone(mealTemplates[k][tplKey]);
-        });
-        draftDay.exercise.mode = tplKey;
-        document.getElementById('exMode').value = tplKey;
-        renderMeals();
-        flushSave(false);
-        return;
-      }
-      if (t.id === 'exMode') {
-        draftDay.exercise.mode = t.value;
-        if (t.value === 'weekday' || t.value === 'holiday') {
-          const wd = new Date(activeDate + 'T00:00:00').getDay();
-          draftDay.exercise.rows = clone(WEEKDAY_EX_ROWS[wd] || [{ type: '休息', min: 0, km: 0, enabled: true }]);
-          renderExerciseRows();
+      document.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.id === 'logDate') { flushSave(false); switchToDate(t.value); return; }
+        if (t.id === 'importCsvInput') {
+          const file = t.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const lines = String(reader.result || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+            const grouped = {};
+            for (let i = 1; i < lines.length; i++) {
+              const ln = lines[i].trim();
+              if (!ln) continue;
+              const [date, time, type, bg, ins, , detail] = parseCsvLine(ln);
+              if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+              if (!grouped[date]) grouped[date] = makeFreshDay(date);
+              const d = grouped[date];
+              const numIns = parseFloat(String(ins || '').replace(/u$/i, '')) || 0;
+              if (type === '早餐' || type === '午餐' || type === '晚餐') {
+                const k = type === '早餐' ? 'breakfast' : type === '午餐' ? 'lunch' : 'dinner';
+                if (time) d.meals[k].time = time;
+                if (bg) d.meals[k].bg = bg;
+                d.meals[k].ins = numIns;
+                if (detail) {
+                  d.meals[k].rows = detail.split(';').map((part) => {
+                    const m = part.trim().match(/^(.+?)(\d+(?:\.\d+)?)g$/);
+                    return m ? { food: m[1], grams: Number(m[2]), enabled: true } : { food: part.trim(), grams: 100, enabled: true };
+                  }).filter((x) => x.food);
+                }
+              } else if (type === '運動') {
+                if (time) d.exercise.time = time;
+                if (bg) d.exercise.bg = bg;
+                d.exercise.detail = detail || '';
+              } else if (type === '睡前') {
+                if (time) d.bed.time = time;
+                if (bg) d.bed.bg = bg;
+                d.bed.ins = numIns;
+              } else if (type === '臨時狀況') {
+                d.incidents.push({ time: time || '21:00', bg: bg || '', type: 'custom', note: detail || '', food: '香蕉', grams: 100 });
+              }
+            }
+            const dupDates = [], addedDates = [];
+            Object.entries(grouped).forEach(([date, dayObj]) => {
+              if (Object.prototype.hasOwnProperty.call(daysStore, date)) dupDates.push(date);
+              else { daysStore[date] = dayObj; addedDates.push(date); }
+            });
+            localStorage.setItem(DAYS_KEY, JSON.stringify(daysStore));
+            const msgEl = document.getElementById('importMsg');
+            msgEl.style.display = 'block';
+            msgEl.textContent = `已匯入 ${addedDates.length} 天；以下日期已存在並保留網站資料：${dupDates.length ? dupDates.join('、') : '無'}`;
+            switchToDate(activeDate);
+            renderReport();
+            showToast('CSV 匯入完成');
+          };
+          reader.readAsText(file);
+          t.value = '';
+          return;
         }
-      } else if (t.dataset.mMode) {
-        const k = t.dataset.mMode;
-        draftDay.meals[k].mode = t.value;
-        draftDay.meals[k].rows = clone(mealTemplates[k][t.value] || []);
-        renderMeals();
-      } else if (t.dataset.mTime) {
-        draftDay.meals[t.dataset.mTime].time = t.value;
-      } else if (t.dataset.mBg) {
-        draftDay.meals[t.dataset.mBg].bg = t.value;
-        renderMeals();
-      } else if (t.dataset.mIns) {
-        draftDay.meals[t.dataset.mIns].ins = Number(t.value) || 0;
-        renderMeals();
-      } else if (t.dataset.mFood) {
-        const [k, i] = t.dataset.mFood.split(':');
-        draftDay.meals[k].rows[Number(i)].food = t.value;
-        draftDay.meals[k].rows[Number(i)].grams = foodsDb[t.value]?.defaultG ?? 100;
-        mealTemplates[k][draftDay.meals[k].mode] = clone(draftDay.meals[k].rows);
-        renderMeals();
-      } else if (t.dataset.mGrams) {
-        const [k, i] = t.dataset.mGrams.split(':');
-        draftDay.meals[k].rows[Number(i)].grams = Number(t.value) || 0;
-        mealTemplates[k][draftDay.meals[k].mode] = clone(draftDay.meals[k].rows);
-        renderMeals();
-      } else if (t.dataset.mPhoto) {
-        const file = t.files?.[0];
-        if (!file) return;
-        const k = t.dataset.mPhoto;
-        const reader = new FileReader();
-        reader.onload = () => {
-          dayPhotos[k] = reader.result;
-          const img = document.getElementById('thumb-' + k);
-          if (img) { img.src = reader.result; img.style.display = 'block'; }
-        };
-        reader.readAsDataURL(file);
-        return;
-      } else if (t.dataset.exType !== undefined) {
-        draftDay.exercise.rows[Number(t.dataset.exType)].type = t.value;
-        renderExerciseRows();
-      } else if (t.dataset.exMin !== undefined) {
-        draftDay.exercise.rows[Number(t.dataset.exMin)].min = Number(t.value) || 0;
-        renderExerciseRows();
-      } else if (t.dataset.exKm !== undefined) {
-        draftDay.exercise.rows[Number(t.dataset.exKm)].km = Number(t.value) || 0;
-        renderExerciseRows();
-      } else if (t.dataset.incT !== undefined) {
-        draftDay.incidents[Number(t.dataset.incT)].time = t.value;
-      } else if (t.dataset.incBg !== undefined) {
-        draftDay.incidents[Number(t.dataset.incBg)].bg = t.value;
-      } else if (t.dataset.incType !== undefined) {
-        const i = Number(t.dataset.incType);
-        draftDay.incidents[i].type = t.value;
-        if (t.value === 'topup' && !draftDay.incidents[i].food) draftDay.incidents[i].food = '香蕉';
-        renderIncidents();
-      } else if (t.dataset.incNote !== undefined) {
-        draftDay.incidents[Number(t.dataset.incNote)].note = t.value;
-      } else if (t.dataset.incFood !== undefined) {
-        draftDay.incidents[Number(t.dataset.incFood)].food = t.value;
-      } else if (t.dataset.incG !== undefined) {
-        draftDay.incidents[Number(t.dataset.incG)].grams = Number(t.value) || 0;
-      } else if (t.id === 'exportRange') {
-        renderReport();
-      }
-      flushSave(false);
-    });
-
-    document.addEventListener('click', (e) => {
-      const t = e.target;
-      if (t.dataset.mToggle) {
-        const [k, i] = t.dataset.mToggle.split(':');
-        draftDay.meals[k].rows[Number(i)].enabled = !draftDay.meals[k].rows[Number(i)].enabled;
-        mealTemplates[k][draftDay.meals[k].mode] = clone(draftDay.meals[k].rows);
-        renderMeals(); flushSave(false);
-      } else if (t.dataset.mAdd) {
-        const k = t.dataset.mAdd;
-        draftDay.meals[k].rows.push({ food: '水煮蛋', grams: 110, enabled: true });
-        mealTemplates[k][draftDay.meals[k].mode] = clone(draftDay.meals[k].rows);
-        renderMeals(); flushSave(false);
-      } else if (t.dataset.mDel) {
-        const [k, i] = t.dataset.mDel.split(':');
-        draftDay.meals[k].rows.splice(Number(i), 1);
-        mealTemplates[k][draftDay.meals[k].mode] = clone(draftDay.meals[k].rows);
-        renderMeals(); flushSave(false);
-      } else if (t.id === 'addExRowBtn') {
-        draftDay.exercise.rows.push({ type: '跑步', min: 20, km: 0, enabled: true });
-        renderExerciseRows(); flushSave(false);
-      } else if (t.dataset.exToggle !== undefined) {
-        const i = Number(t.dataset.exToggle);
-        draftDay.exercise.rows[i].enabled = !draftDay.exercise.rows[i].enabled;
-        renderExerciseRows(); flushSave(false);
-      } else if (t.dataset.exDel !== undefined) {
-        draftDay.exercise.rows.splice(Number(t.dataset.exDel), 1);
-        renderExerciseRows(); flushSave(false);
-      } else if (t.id === 'addIncidentBtn') {
-        draftDay.incidents.push({ time: '21:00', bg: '', type: 'custom', note: '', food: '香蕉', grams: 100 });
-        renderIncidents(); flushSave(false);
-      } else if (t.dataset.incDel !== undefined) {
-        draftDay.incidents.splice(Number(t.dataset.incDel), 1);
-        renderIncidents(); flushSave(false);
-      } else if (t.id === 'saveDayBtn') {
-        flushSave(true);
-      } else if (t.id === 'addFoodDbBtn') {
-        const name = document.getElementById('newFoodName').value.trim();
-        if (!name) return;
-        foodsDb[name] = {
-          cat: document.getElementById('newFoodCat').value || '其他',
-          defaultG: Number(document.getElementById('newFoodG').value) || 100,
-          carb: Number(document.getElementById('newFoodCarb').value) || 0,
-          fiber: Number(document.getElementById('newFoodFiber').value) || 0,
-          prot: Number(document.getElementById('newFoodProt').value) || 0,
-          fat: Number(document.getElementById('newFoodFat').value) || 0,
-          kcal: Number(document.getElementById('newFoodKcal').value) || 0
-        };
-        flushSave(true); renderFoodDb(); renderMeals();
-      } else if (t.id === 'addExDbBtn') {
-        const name = document.getElementById('newExName').value.trim();
-        if (!name) return;
-        exDb[name] = {
-          perMin: Number(document.getElementById('newExPerMin').value) || 0,
-          perKm: Number(document.getElementById('newExPerKm').value) || 0
-        };
-        flushSave(true); renderExDb(); renderExerciseRows();
-      } else if (t.id === 'saveSettingsBtn') {
-        cfg = {
-          target: Number(document.getElementById('cfgTarget').value) || 110,
-          round: document.getElementById('cfgRound').value,
-          ciWdB: Number(document.getElementById('ciWdB').value) || 7.4,
-          ciWdL: Number(document.getElementById('ciWdL').value) || 7.1,
-          ciWdD: Number(document.getElementById('ciWdD').value) || 7.6,
-          ciHdB: Number(document.getElementById('ciHdB').value) || 8.0,
-          ciHdL: Number(document.getElementById('ciHdL').value) || 8.0,
-          ciHdD: Number(document.getElementById('ciHdD').value) || 8.5
-        };
-        flushSave(true); renderMeals();
-      } else if (t.id === 'exportCsvBtn') {
+        if (t.dataset.mTime) draftDay.meals[t.dataset.mTime].time = t.value;
+        else if (t.dataset.mBg) { draftDay.meals[t.dataset.mBg].bg = t.value; renderMeals(); }
+        else if (t.dataset.mIns) { draftDay.meals[t.dataset.mIns].ins = Number(t.value) || 0; renderMeals(); }
+        else if (t.dataset.mFood) {
+          const [k, i] = t.dataset.mFood.split(':');
+          const val = t.value.trim();
+          draftDay.meals[k].rows[Number(i)].food = val;
+          if (foodsDb[val]) draftDay.meals[k].rows[Number(i)].grams = foodsDb[val].defaultG ?? 100;
+          renderMeals();
+        } else if (t.dataset.mGrams) {
+          const [k, i] = t.dataset.mGrams.split(':');
+          draftDay.meals[k].rows[Number(i)].grams = Number(t.value) || 0;
+          renderMeals();
+        } else if (t.dataset.mPhoto) {
+          const file = t.files?.[0];
+          if (!file) return;
+          const k = t.dataset.mPhoto;
+          const reader = new FileReader();
+          reader.onload = () => {
+            dayPhotos[k] = reader.result;
+            const img = document.getElementById('thumb-' + k);
+            if (img) { img.src = reader.result; img.style.display = 'block'; }
+          };
+          reader.readAsDataURL(file);
+          return;
+        } else if (t.dataset.exType !== undefined) {
+          const i = Number(t.dataset.exType);
+          draftDay.exercise.rows[i].type = t.value;
+          draftDay.exercise.rows[i].met = exDb[t.value] ?? 5.0;
+          renderExerciseRows();
+        } else if (t.dataset.exMet !== undefined) { draftDay.exercise.rows[Number(t.dataset.exMet)].met = Number(t.value) || 0; renderExerciseRows(); }
+        else if (t.dataset.exMin !== undefined) { draftDay.exercise.rows[Number(t.dataset.exMin)].min = Number(t.value) || 0; renderExerciseRows(); }
+        else if (t.dataset.exKm !== undefined) { draftDay.exercise.rows[Number(t.dataset.exKm)].km = Number(t.value) || 0; renderExerciseRows(); }
+        else if (t.dataset.incT !== undefined) draftDay.incidents[Number(t.dataset.incT)].time = t.value;
+        else if (t.dataset.incBg !== undefined) draftDay.incidents[Number(t.dataset.incBg)].bg = t.value;
+        else if (t.dataset.incType !== undefined) {
+          const i = Number(t.dataset.incType);
+          draftDay.incidents[i].type = t.value;
+          if (t.value === 'topup' && !draftDay.incidents[i].food) draftDay.incidents[i].food = '香蕉';
+          renderIncidents();
+        } else if (t.dataset.incNote !== undefined) draftDay.incidents[Number(t.dataset.incNote)].note = t.value;
+        else if (t.dataset.incFood !== undefined) draftDay.incidents[Number(t.dataset.incFood)].food = t.value;
+        else if (t.dataset.incG !== undefined) draftDay.incidents[Number(t.dataset.incG)].grams = Number(t.value) || 0;
+        else if (t.id === 'exportRange') renderReport();
         flushSave(false);
-        const days = Number(document.getElementById('exportRange').value) || 30;
-        const cutoff = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
-        const list = Object.values(daysStore).filter((d) => d.date >= cutoff).sort((a, b) => a.date.localeCompare(b.date));
-        const lines = ['\uFEFFdate,time,type,bg,ins,kcal,detail'];
-        list.forEach((d) => {
-          const s = computeDaySummary(d);
-          lines.push(`${d.date},${d.meals.breakfast.time},早餐,${d.meals.breakfast.bg},${d.meals.breakfast.ins}u,${s.intakeKcal.toFixed(0)},"${d.meals.breakfast.rows.filter(r=>r.enabled).map(r=>r.food+r.grams+'g').join(';')}"`);
-          lines.push(`${d.date},${d.meals.lunch.time},午餐,${d.meals.lunch.bg},${d.meals.lunch.ins}u,,"${d.meals.lunch.rows.filter(r=>r.enabled).map(r=>r.food+r.grams+'g').join(';')}"`);
-          lines.push(`${d.date},${d.exercise.time},運動,${d.exercise.bg},,-${s.spentKcal.toFixed(0)},"${(d.exercise.rows||[]).filter(r=>r.enabled).map(r=>r.type+r.min+'m'+r.km+'k').join(';')}"`);
-          lines.push(`${d.date},${d.meals.dinner.time},晚餐,${d.meals.dinner.bg},${d.meals.dinner.ins}u,,"${d.meals.dinner.rows.filter(r=>r.enabled).map(r=>r.food+r.grams+'g').join(';')}"`);
-          lines.push(`${d.date},${d.bed.time},睡前,${d.bed.bg},${d.bed.ins}u,,`);
-          (d.incidents || []).forEach((inc) => {
-            lines.push(`${d.date},${inc.time},臨時狀況,${inc.bg},,,"${inc.type==='topup'?inc.food+' '+inc.grams+'g':inc.note}"`);
+      });
+
+      document.addEventListener('click', (e) => {
+        const t = e.target.closest('button');
+        if (!t) return;
+        if (t.dataset.mToggle) {
+          const [k, i] = t.dataset.mToggle.split(':');
+          draftDay.meals[k].rows[Number(i)].enabled = !draftDay.meals[k].rows[Number(i)].enabled;
+          renderMeals(); flushSave(false);
+        } else if (t.dataset.mAdd) {
+          const k = t.dataset.mAdd;
+          draftDay.meals[k].rows.push({ food: '水煮蛋', grams: 110, enabled: true });
+          renderMeals(); flushSave(false);
+        } else if (t.dataset.mDel) {
+          const [k, i] = t.dataset.mDel.split(':');
+          draftDay.meals[k].rows.splice(Number(i), 1);
+          renderMeals(); flushSave(false);
+        } else if (t.id === 'addExRowBtn') {
+          draftDay.exercise.rows.push({ type: '跑步', met: exDb['跑步'] || 8.3, min: 30, km: 0, enabled: true });
+          renderExerciseRows(); flushSave(false);
+        } else if (t.dataset.exToggle !== undefined) {
+          const i = Number(t.dataset.exToggle);
+          draftDay.exercise.rows[i].enabled = !draftDay.exercise.rows[i].enabled;
+          renderExerciseRows(); flushSave(false);
+        } else if (t.dataset.exDel !== undefined) {
+          draftDay.exercise.rows.splice(Number(t.dataset.exDel), 1);
+          renderExerciseRows(); flushSave(false);
+        } else if (t.id === 'addIncidentBtn') {
+          draftDay.incidents.push({ time: '21:00', bg: '', type: 'custom', note: '', food: '香蕉', grams: 100 });
+          renderIncidents(); flushSave(false);
+        } else if (t.dataset.incDel !== undefined) {
+          draftDay.incidents.splice(Number(t.dataset.incDel), 1);
+          renderIncidents(); flushSave(false);
+        } else if (t.id === 'saveDayBtn') {
+          flushSave(true);
+        } else if (t.dataset.foodEdit) {
+          const name = decodeURIComponent(t.dataset.foodEdit);
+          const f = foodsDb[name];
+          if (!f) return;
+          editingFoodName = name;
+          document.getElementById('foodFormTitle').textContent = `✏️ 編輯食材：${name}`;
+          document.getElementById('newFoodName').value = name;
+          document.getElementById('newFoodCat').value = f.cat || '其他';
+          document.getElementById('newFoodG').value = f.defaultG ?? 100;
+          document.getElementById('newFoodCarb').value = f.carb ?? 0;
+          document.getElementById('newFoodFiber').value = f.fiber ?? 0;
+          document.getElementById('newFoodProt').value = f.prot ?? 0;
+          document.getElementById('newFoodFat').value = f.fat ?? 0;
+          document.getElementById('newFoodKcal').value = f.kcal ?? 0;
+          document.getElementById('cancelFoodEditBtn').style.display = 'inline-flex';
+        } else if (t.id === 'cancelFoodEditBtn') {
+          editingFoodName = null;
+          document.getElementById('foodFormTitle').textContent = '➕ 新增／編輯食材（每 100g）';
+          document.getElementById('newFoodName').value = '';
+          t.style.display = 'none';
+        } else if (t.dataset.foodDel) {
+          const name = decodeURIComponent(t.dataset.foodDel);
+          delete foodsDb[name];
+          flushSave(true); renderFoodDb(); renderMeals();
+        } else if (t.id === 'addFoodDbBtn') {
+          const name = document.getElementById('newFoodName').value.trim();
+          if (!name) return;
+          if (editingFoodName && editingFoodName !== name) delete foodsDb[editingFoodName];
+          foodsDb[name] = {
+            cat: document.getElementById('newFoodCat').value || '其他',
+            defaultG: Number(document.getElementById('newFoodG').value) || 100,
+            carb: Number(document.getElementById('newFoodCarb').value) || 0,
+            fiber: Number(document.getElementById('newFoodFiber').value) || 0,
+            prot: Number(document.getElementById('newFoodProt').value) || 0,
+            fat: Number(document.getElementById('newFoodFat').value) || 0,
+            kcal: Number(document.getElementById('newFoodKcal').value) || 0
+          };
+          editingFoodName = null;
+          document.getElementById('foodFormTitle').textContent = '➕ 新增／編輯食材（每 100g）';
+          document.getElementById('cancelFoodEditBtn').style.display = 'none';
+          flushSave(true); renderFoodDb(); renderMeals();
+        } else if (t.dataset.exdbEdit) {
+          const name = decodeURIComponent(t.dataset.exdbEdit);
+          editingExName = name;
+          document.getElementById('exFormTitle').textContent = `✏️ 編輯 MET：${name}`;
+          document.getElementById('newExName').value = name;
+          document.getElementById('newExMet').value = exDb[name] ?? 5;
+          document.getElementById('cancelExEditBtn').style.display = 'inline-flex';
+        } else if (t.id === 'cancelExEditBtn') {
+          editingExName = null;
+          document.getElementById('exFormTitle').textContent = '➕ 新增／編輯運動 MET';
+          document.getElementById('newExName').value = '';
+          t.style.display = 'none';
+        } else if (t.dataset.exdbDel) {
+          const name = decodeURIComponent(t.dataset.exdbDel);
+          delete exDb[name];
+          flushSave(true); renderExDb(); renderExerciseRows();
+        } else if (t.id === 'addExDbBtn') {
+          const name = document.getElementById('newExName').value.trim();
+          if (!name) return;
+          if (editingExName && editingExName !== name) delete exDb[editingExName];
+          exDb[name] = Number(document.getElementById('newExMet').value) || 5.0;
+          editingExName = null;
+          document.getElementById('exFormTitle').textContent = '➕ 新增／編輯運動 MET';
+          document.getElementById('cancelExEditBtn').style.display = 'none';
+          flushSave(true); renderExDb(); renderExerciseRows();
+        } else if (t.id === 'saveSettingsBtn') {
+          cfg = {
+            weight: Number(document.getElementById('cfgWeight').value) || 43.0,
+            age: Number(document.getElementById('cfgAge').value) || 17.5,
+            height: Number(document.getElementById('cfgHeight').value) || 150,
+            sex: document.getElementById('cfgSex').value,
+            act: Number(document.getElementById('cfgAct').value) || 1.55,
+            target: Number(document.getElementById('cfgTarget').value) || 110,
+            round: document.getElementById('cfgRound').value,
+            ciWdB: Number(document.getElementById('ciWdB').value) || 7.4,
+            ciWdL: Number(document.getElementById('ciWdL').value) || 7.1,
+            ciWdD: Number(document.getElementById('ciWdD').value) || 7.6,
+            ciHdB: Number(document.getElementById('ciHdB').value) || 8.0,
+            ciHdL: Number(document.getElementById('ciHdL').value) || 8.0,
+            ciHdD: Number(document.getElementById('ciHdD').value) || 8.5
+          };
+          flushSave(true); renderExerciseRows(); renderMeals();
+        } else if (t.id === 'exportCsvBtn') {
+          flushSave(false);
+          const days = Number(document.getElementById('exportRange').value) || 7;
+          const { start, end } = getRangeDates(days);
+          const list = Object.values(daysStore).filter((d) => d.date >= start && d.date <= end).sort((a, b) => a.date.localeCompare(b.date));
+          const lines = ['\uFEFFdate,time,type,bg,ins,kcal,detail'];
+          list.forEach((d) => {
+            const s = computeDaySummary(d);
+            lines.push(`${d.date},${d.meals.breakfast.time},早餐,${d.meals.breakfast.bg},${d.meals.breakfast.ins}u,${s.intakeKcal.toFixed(0)},"${d.meals.breakfast.rows.filter(r=>r.enabled).map(r=>r.food+r.grams+'g').join(';')}"`);
+            lines.push(`${d.date},${d.meals.lunch.time},午餐,${d.meals.lunch.bg},${d.meals.lunch.ins}u,,"${d.meals.lunch.rows.filter(r=>r.enabled).map(r=>r.food+r.grams+'g').join(';')}"`);
+            lines.push(`${d.date},${d.exercise.time},運動,${d.exercise.bg},,-${s.exKcal.toFixed(0)},"${(d.exercise.rows||[]).filter(r=>r.enabled).map(r=>r.type+r.min+'m').join(';')}"`);
+            lines.push(`${d.date},${d.meals.dinner.time},晚餐,${d.meals.dinner.bg},${d.meals.dinner.ins}u,,"${d.meals.dinner.rows.filter(r=>r.enabled).map(r=>r.food+r.grams+'g').join(';')}"`);
+            lines.push(`${d.date},${d.bed.time},睡前,${d.bed.bg},${d.bed.ins}u,,`);
+            (d.incidents || []).forEach((inc) => {
+              lines.push(`${d.date},${inc.time},臨時狀況,${inc.bg},,,"${inc.type==='topup'?inc.food+(inc.grams||100)+'g':inc.note}"`);
+            });
+            lines.push('');
           });
-          lines.push(''); // 每日間留一筆空行
-        });
-        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `glycometric_${days}d.csv`;
-        a.click();
-        showToast('CSV 匯出完成');
-      } else if (t.id === 'exportJsonBtn') {
-        flushSave(false);
-        const blob = new Blob([JSON.stringify({ daysStore, mealTemplates, foodsDb, exDb, cfg }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `glycometric_${activeDate}.json`;
-        a.click();
-        showToast('JSON 備份完成');
-      } else if (t.id === 'printReportBtn') {
-        window.print();
-      }
-    });
+          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${formatDownloadStamp(days)}.csv`;
+          a.click();
+          showToast('CSV 匯出完成');
+        } else if (t.id === 'printReportBtn') {
+          const prevTitle = document.title;
+          document.title = formatDownloadStamp(document.getElementById('exportRange').value);
+          window.print();
+          document.title = prevTitle;
+        }
+      });
 
-    ['eTime', 'eBg', 'eDetail', 'bedTime', 'bedBg', 'bedIns'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', () => flushSave(false));
-    });
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(false); });
-    window.addEventListener('pagehide', () => flushSave(false));
-    window.addEventListener('beforeunload', () => flushSave(false));
+      ['eTime', 'eBg', 'eDistNote', 'eDetail', 'bedTime', 'bedBg', 'bedIns'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => flushSave(false));
+      });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(false); });
+      window.addEventListener('pagehide', () => flushSave(false));
+      window.addEventListener('beforeunload', () => flushSave(false));
 
-    ['target', 'ciWdB', 'ciWdL', 'ciWdD', 'ciHdB', 'ciHdL', 'ciHdD'].forEach((k) => {
-      const el = document.getElementById('cfg' + k.charAt(0).toUpperCase() + k.slice(1));
-      if (el) el.value = cfg[k];
-    });
-    document.getElementById('cfgRound').value = cfg.round;
+      document.getElementById('cfgWeight').value = cfg.weight;
+      document.getElementById('cfgAge').value = cfg.age;
+      document.getElementById('cfgHeight').value = cfg.height;
+      document.getElementById('cfgSex').value = cfg.sex;
+      document.getElementById('cfgAct').value = cfg.act;
+      document.getElementById('cfgTarget').value = cfg.target;
+      document.getElementById('cfgRound').value = cfg.round;
+      document.getElementById('ciWdB').value = cfg.ciWdB;
+      document.getElementById('ciWdL').value = cfg.ciWdL;
+      document.getElementById('ciWdD').value = cfg.ciWdD;
+      document.getElementById('ciHdB').value = cfg.ciHdB;
+      document.getElementById('ciHdL').value = cfg.ciHdL;
+      document.getElementById('ciHdD').value = cfg.ciHdD;
 
-    switchToDate(activeDate);
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+      switchToDate(activeDate);
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    })();
   </script>
 </body>
 </html>
